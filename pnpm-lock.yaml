@@ -274,8 +274,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(@babel/core@7.29.16)
       ember-qunit:
-        specifier: ^9.0.4
-        version: 9.2.0(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
+        specifier: ^9.2.1
+        version: 9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
       ember-scoped-css:
         specifier: ^1.1.0
         version: 1.1.0(ember-template-lint@7.9.3)(webpack@5.104.1(esbuild@0.27.2))
@@ -319,8 +319,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       qunit-dom:
-        specifier: ^3.5.0
-        version: 3.5.0
+        specifier: ^3.6.0
+        version: 3.6.0
       rollup:
         specifier: 4.56.0
         version: 4.56.0
@@ -518,8 +518,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(@babel/core@7.29.16)
       ember-qunit:
-        specifier: ^9.1.0
-        version: 9.2.0(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
+        specifier: ^9.2.1
+        version: 9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
       ember-resolver:
         specifier: 12.0.1
         version: 12.0.1(ember-source@5.12.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)(rsvp@4.8.5)(webpack@5.104.1(esbuild@0.25.6)))
@@ -608,8 +608,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
       qunit-dom:
-        specifier: ^3.5.0
-        version: 3.5.0
+        specifier: ^3.6.0
+        version: 3.6.0
       react:
         specifier: 19.2.4
         version: 19.2.4
@@ -6257,8 +6257,8 @@ packages:
   ember-modifier@4.3.0:
     resolution: {integrity: sha512-O0rirSLQbGg0VJ/NqoQ4uN1bh2iAekZC/Ykma+FkjCM2ofrO38u+d8n3+AK6uVWeMJmogGX2KL+Is5fofoInJg==}
 
-  ember-qunit@9.2.0:
-    resolution: {integrity: sha512-y/v9D7/wfH9fWh6p6NPNZ4KMJ97ZdowoASNmLvLrrzDYSVHJDbbbOfFMKLfdvHF942PHMlf6NulKVezO4yNfmw==}
+  ember-qunit@9.2.1:
+    resolution: {integrity: sha512-aZfX6A6092b1bTL6g+dj4gQT0a75YPli3/HBcTaS7AcGCqj/j2CU3FfPIz/ZZkeAe8oVGedttR1FB3Bs6LTEGw==}
     peerDependencies:
       '@ember/test-helpers': '>=3.0.3'
       qunit: ^2.13.0 || ^3.0.0
@@ -9877,8 +9877,8 @@ packages:
   quick-temp@0.1.9:
     resolution: {integrity: sha512-yI0h7tIhKVObn03kD+Ln9JFi4OljD28lfaOsTdfpTR0xzrhGOod+q66CjGafUqYX2juUfT9oHIGrTBBo22mkRA==}
 
-  qunit-dom@3.5.0:
-    resolution: {integrity: sha512-eemLM5bflWafzmBnwlYbjf9NrjEkV2j7NO7mTvsMzQBJbEaq2zFvUFDtHV9JaK0TT5mgRZt034LCUewYGmjjjQ==}
+  qunit-dom@3.6.0:
+    resolution: {integrity: sha512-p14dH8Hk+yUhngenPMpzS434z92RsT05CwOVpAin07kwyCMvuhxDdBouJ9j/jim2nNyDSgVPrDzijCsLZ25zRw==}
 
   qunit-theme-ember@1.0.0:
     resolution: {integrity: sha512-vdMVVo6ecdCkWttMTKeyq1ZTLGHcA6zdze2zhguNuc3ritlJMhOXY5RDseqazOwqZVfCg3rtlmL3fMUyIzUyFQ==}
@@ -18369,7 +18369,7 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  ember-qunit@9.2.0(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0):
+  ember-qunit@9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0):
     dependencies:
       '@ember/test-helpers': 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       '@embroider/addon-shim': 1.10.2
@@ -22770,7 +22770,7 @@ snapshots:
       rimraf: 5.0.10
       underscore.string: 3.3.6
 
-  qunit-dom@3.5.0:
+  qunit-dom@3.6.0:
     dependencies:
       dom-element-descriptors: 0.5.1
 

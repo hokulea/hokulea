@@ -578,8 +578,8 @@ importers:
         specifier: 0.1.2
         version: 0.1.2
       markdown-it-deflist:
-        specifier: 3.0.0
-        version: 3.0.0
+        specifier: 3.0.1
+        version: 3.0.1
       markdown-it-ember:
         specifier: 0.0.3
         version: 0.0.3
@@ -8617,8 +8617,8 @@ packages:
     resolution: {integrity: sha512-MfsADPwZTWikDW7SY81iNrd7Sm5u9si2Y2lIpKfz9GpfRV2uiNh+/YIhb0zApqmvR0nC/c8MpmsdRTzzs8miMA==}
     engines: {node: '>= 6.0.0'}
 
-  markdown-it-deflist@3.0.0:
-    resolution: {integrity: sha512-OxPmQ/keJZwbubjiQWOvKLHwpV2wZ5I3Smc81OjhwbfJsjdRrvD5aLTQxmZzzePeO0kbGzAo3Krk4QLgA8PWLg==}
+  markdown-it-deflist@3.0.1:
+    resolution: {integrity: sha512-pPtXxihDMi9jrwLLQ+Jra/FM20F/FFJWiVjXf0Js6Lwp7LFj+MuK6cUJNMVTRL+n9d/JqF4MEqYZwSMgVodK5g==}
 
   markdown-it-ember@0.0.3:
     resolution: {integrity: sha512-S8uYugCl5TY8JrLrChdIciDduyGVB2ogp2SPV3AikyV9gb0F53QQn4FTbKNBuZ8SfEtly1XoUqkWoQ62LLhQwQ==}
@@ -21372,7 +21372,7 @@ snapshots:
 
   markdown-it-custom-block@0.1.2: {}
 
-  markdown-it-deflist@3.0.0: {}
+  markdown-it-deflist@3.0.1: {}
 
   markdown-it-ember@0.0.3: {}
 

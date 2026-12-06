@@ -148,7 +148,7 @@
     "prettier": "^3.8.1",
     "qunit": "^3.0.0",
     "qunit-dom": "^3.6.0",
-    "rollup": "4.56.0",
+    "rollup": "4.69.0",
     "sinon": "^21.0.2",
     "storybook": "^10.5.10",
     "stylelint": "16.26.1",

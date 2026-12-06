@@ -151,7 +151,7 @@ importers:
         version: 2.3.0(@babel/core@7.29.16)
       ember-aria-voyager:
         specifier: ^1.2.1
-        version: 1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2)
+        version: 1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.1.2)
       ember-stargate:
         specifier: ^1.0.2
         version: 1.0.2(@babel/core@7.29.16)(@glimmer/component@2.0.0)(@glint/template@1.7.3)
@@ -325,8 +325,8 @@ importers:
         specifier: 4.69.0
         version: 4.69.0
       sinon:
-        specifier: ^21.0.2
-        version: 21.0.2
+        specifier: ^21.1.2
+        version: 21.1.2
       storybook:
         specifier: ^10.5.10
         version: 10.5.10(@types/react@19.2.18)(prettier@3.8.1)(react@19.2.4)
@@ -3566,11 +3566,11 @@ packages:
   '@sinonjs/commons@3.0.1':
     resolution: {integrity: sha512-K3mCHKQ9sVh8o1C9cxkwxaOmXoAMlDxC1mYyHrjqOWEcBjYr76t96zL2zlj5dUGZ3HSw240X1qgH3Mjf1yJWpQ==}
 
-  '@sinonjs/fake-timers@15.1.1':
-    resolution: {integrity: sha512-cO5W33JgAPbOh07tvZjUOJ7oWhtaqGHiZw+11DPbyqh2kHTBc3eF/CjJDeQ4205RLQsX6rxCuYOroFQwl7JDRw==}
+  '@sinonjs/fake-timers@15.5.0':
+    resolution: {integrity: sha512-i7HpIYIsUmdSTQbtBjs2b3VqMgDsVDWfzVPV3MuUrXVqJNZmzFB8YJeM9SPms2bGg5zg7HvKH31sPS1WoLLRFg==}
 
-  '@sinonjs/samsam@9.0.2':
-    resolution: {integrity: sha512-H/JSxa4GNKZuuU41E3b8Y3tbSEx8y4uq4UH1C56ONQac16HblReJomIvv3Ud7ANQHQmkeSowY49Ij972e/pGxQ==}
+  '@sinonjs/samsam@10.0.2':
+    resolution: {integrity: sha512-8lVwD1Df1BmzoaOLhMcGGcz/Jyr5QY2KSB75/YK1QgKzoabTeLdIVyhXNZK9ojfSKSdirbXqdbsXXqP9/Ve8+A==}
 
   '@socket.io/component-emitter@3.1.0':
     resolution: {integrity: sha512-+9jVqKhRSpsc591z5vX+X5Yyw+he/HCB4iQ/RYxw35CEPaY1gnsNE43nf9n9AaYjAQrTiI/mOwKUKdUs9vf7Xg==}
@@ -5954,8 +5954,8 @@ packages:
     resolution: {integrity: sha512-PJWHUb1RFevKCwaFA9RlG5tCd+FO5iRh9A8HEtkmBH2Li03iJriB6m6JIN4rGz3K3JLawI7/veA1xzRKP6ISBw==}
     engines: {node: '>=0.3.1'}
 
-  diff@8.0.3:
-    resolution: {integrity: sha512-qejHi7bcSD4hQAZE0tNAawRK1ZtafHDmMTMkrrIGgSLl7hTnQHmKCeB45xAcbfTqK2zowkM3j3bHt/4b/ARbYQ==}
+  diff@8.0.4:
+    resolution: {integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==}
     engines: {node: '>=0.3.1'}
 
   dir-glob@3.0.1:
@@ -10441,8 +10441,8 @@ packages:
   simple-swizzle@0.2.2:
     resolution: {integrity: sha512-JA//kQgZtbuY83m+xT+tXJkmJncGMTFT+C+g2h2R9uxkYIrE2yy9sgmcLhCnw57/WSD+Eh3J97FPEDFnbXnDUg==}
 
-  sinon@21.0.2:
-    resolution: {integrity: sha512-VHV4UaoxIe5jrMd89Y9duI76T5g3Lp+ET+ctLhLDaZtSznDPah1KKpRElbdBV4RwqWSw2vadFiVs9Del7MbVeQ==}
+  sinon@21.1.2:
+    resolution: {integrity: sha512-FS6mN+/bx7e2ajpXkEmOcWB6xBzWiuNoAQT18/+a20SS4U7FSYl8Ms7N6VTUxN/1JAjkx7aXp+THMC8xdpp0gA==}
 
   slash@2.0.0:
     resolution: {integrity: sha512-ZYKh3Wh2z1PpEXWr0MpSBZ0V6mZHAQfYevttO11c51CaWjGTaadiKZ+wVt1PbMlDV5qhMFslpZCemhwOK7C89A==}
@@ -14890,11 +14890,11 @@ snapshots:
     dependencies:
       type-detect: 4.0.8
 
-  '@sinonjs/fake-timers@15.1.1':
+  '@sinonjs/fake-timers@15.5.0':
     dependencies:
       '@sinonjs/commons': 3.0.1
 
-  '@sinonjs/samsam@9.0.2':
+  '@sinonjs/samsam@10.0.2':
     dependencies:
       '@sinonjs/commons': 3.0.1
       type-detect: 4.1.0
@@ -17614,7 +17614,7 @@ snapshots:
 
   diff@7.0.0: {}
 
-  diff@8.0.3: {}
+  diff@8.0.4: {}
 
   dir-glob@3.0.1:
     dependencies:
@@ -17739,7 +17739,7 @@ snapshots:
 
   electron-to-chromium@1.5.267: {}
 
-  ember-aria-voyager@1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2):
+  ember-aria-voyager@1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.1.2):
     dependencies:
       '@embroider/addon-shim': 1.10.2
       aria-voyager: 1.2.0
@@ -17747,7 +17747,7 @@ snapshots:
       ember-modifier: 4.2.2(@babel/core@7.29.16)
     optionalDependencies:
       '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
-      sinon: 21.0.2
+      sinon: 21.1.2
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color
@@ -18070,7 +18070,7 @@ snapshots:
       content-tag: 4.1.0
       core-object: 3.1.5
       dag-map: 2.0.2
-      diff: 8.0.3
+      diff: 8.0.4
       ember-cli-is-package-missing: 1.0.0
       ember-cli-normalize-entity-name: 1.0.0
       ember-cli-preprocess-registry: 5.0.1
@@ -23455,13 +23455,12 @@ snapshots:
     dependencies:
       is-arrayish: 0.3.2
 
-  sinon@21.0.2:
+  sinon@21.1.2:
     dependencies:
       '@sinonjs/commons': 3.0.1
-      '@sinonjs/fake-timers': 15.1.1
-      '@sinonjs/samsam': 9.0.2
-      diff: 8.0.3
-      supports-color: 7.2.0
+      '@sinonjs/fake-timers': 15.5.0
+      '@sinonjs/samsam': 10.0.2
+      diff: 8.0.4
 
   slash@2.0.0: {}
 

@@ -271,8 +271,8 @@ importers:
         specifier: 3.5.0
         version: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
       ember-modifier:
-        specifier: 4.2.2
-        version: 4.2.2(@babel/core@7.29.16)
+        specifier: 4.3.0
+        version: 4.3.0(@babel/core@7.29.16)
       ember-qunit:
         specifier: ^9.2.1
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
@@ -515,8 +515,8 @@ importers:
         specifier: 2.1.2
         version: 2.1.2(@babel/core@7.29.16)
       ember-modifier:
-        specifier: 4.2.2
-        version: 4.2.2(@babel/core@7.29.16)
+        specifier: 4.3.0
+        version: 4.3.0(@babel/core@7.29.16)
       ember-qunit:
         specifier: ^9.2.1
         version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
@@ -17724,7 +17724,7 @@ snapshots:
       '@embroider/addon-shim': 1.10.2
       aria-voyager: 1.2.0
       dom-element-descriptors: 0.5.1
-      ember-modifier: 4.2.2(@babel/core@7.29.16)
+      ember-modifier: 4.3.0(@babel/core@7.29.16)
     optionalDependencies:
       '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       sinon: 21.0.2
@@ -18464,7 +18464,7 @@ snapshots:
       '@embroider/addon-shim': 1.10.2
       '@glimmer/component': 2.0.0
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
-      ember-modifier: 4.2.2(@babel/core@7.29.16)
+      ember-modifier: 4.3.0(@babel/core@7.29.16)
       ember-resources: 7.1.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)
       tracked-built-ins: 4.1.0(@babel/core@7.29.16)
     transitivePeerDependencies:
@@ -18506,7 +18506,7 @@ snapshots:
       '@embroider/addon-shim': 1.10.2
       csstype: 3.2.3
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
-      ember-modifier: 4.2.2(@babel/core@7.29.16)
+      ember-modifier: 4.3.0(@babel/core@7.29.16)
     transitivePeerDependencies:
       - '@babel/core'
       - supports-color

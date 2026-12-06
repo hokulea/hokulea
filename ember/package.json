@@ -152,7 +152,7 @@
     "sinon": "^21.1.2",
     "storybook": "^10.5.10",
     "stylelint": "16.26.1",
-    "testem": "^3.17.0",
+    "testem": "^3.21.5",
     "type-fest": "^5.4.4",
     "typescript": "5.9.3",
     "unplugin-icons": "^22.5.0",

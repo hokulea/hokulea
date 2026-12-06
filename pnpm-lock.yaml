@@ -530,8 +530,8 @@ importers:
         specifier: 5.12.0
         version: 5.12.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)(rsvp@4.8.5)(webpack@5.104.1(esbuild@0.25.6))
       ember-style-modifier:
-        specifier: 4.5.1
-        version: 4.5.1(@babel/core@7.29.16)(@ember/string@4.0.1)
+        specifier: 4.7.0
+        version: 4.7.0(@babel/core@7.29.16)
       ember-svg-jar:
         specifier: 2.7.1
         version: 2.7.1(@glint/template@1.7.3)
@@ -6303,11 +6303,9 @@ packages:
   ember-strict-application-resolver@0.1.0:
     resolution: {integrity: sha512-dmVJPLDoltiB5PN4xhUmg9JrUMPJxdeIlwqUtRBvIHpOLrbi069m7AvXGEh0b+Pq7g1HkLwt/lMm6ouHVry7hQ==}
 
-  ember-style-modifier@4.5.1:
-    resolution: {integrity: sha512-ReVGW9fZmDIsCWsuJGH4joiiHOv9aF9Yv4lUZUjXjQyR9SEAae7RWjZcjPgmEJwpN7yDSyy4PIwdJa0smT2A3g==}
+  ember-style-modifier@4.7.0:
+    resolution: {integrity: sha512-Oa2xR1Xps0Yw/+0XnglBE61+fGCFVucOX4m8FYib2NWAZEw5Vy0JjM6CdFD3quUK51ck/cql1tNk2iuv5vMkGQ==}
     engines: {node: 18.* || >= 20, pnpm: '>= 10.*'}
-    peerDependencies:
-      '@ember/string': ^3.1.1 || ^4.0.0
 
   ember-svg-jar@2.7.1:
     resolution: {integrity: sha512-Y957CMG/IlpdrIu+Gl5KMYBZN6zL2Eyz2CQl2RRfpExFA3uJpv1+Br8vbtxLEs1OoPTlR+YYHcUXfgqS7dHaXw==}
@@ -18503,9 +18501,8 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  ember-style-modifier@4.5.1(@babel/core@7.29.16)(@ember/string@4.0.1):
+  ember-style-modifier@4.7.0(@babel/core@7.29.16):
     dependencies:
-      '@ember/string': 4.0.1
       '@embroider/addon-shim': 1.10.2
       csstype: 3.2.3
       decorator-transforms: 2.3.0(@babel/core@7.29.16)

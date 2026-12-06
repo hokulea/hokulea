@@ -175,8 +175,8 @@ importers:
         specifier: 7.29.16
         version: 7.29.16
       '@ember/app-tsconfig':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^2.1.0
+        version: 2.1.0
       '@ember/library-tsconfig':
         specifier: ^2.0.0
         version: 2.0.0
@@ -1715,8 +1715,8 @@ packages:
   '@ember/app-blueprint@6.11.2':
     resolution: {integrity: sha512-qbj9Irg70OX+t0yJvdB9aUxktpuuSrMV0vYiFHj8Kn7sbE8eyeV4ge+NSB+KxTg9Kmw7Ugq0wFefBZWuAxFG0Q==}
 
-  '@ember/app-tsconfig@2.0.0':
-    resolution: {integrity: sha512-NmD1OZFtCF49k4WDaPdhGP4OKoRbPaXpTBO3AsJe0okIJeCVUiEiC8YUpfTJmld9EJOEa9mW/p0tJQS70GktOA==}
+  '@ember/app-tsconfig@2.1.0':
+    resolution: {integrity: sha512-s44smHIQVM2Ews1+bIAwqibVF6OHsw3/G14xV0DA0/GchVolqTG/Kfzqn/jZnU4zlXPEndJdTpn+PFEsuFs7mg==}
 
   '@ember/edition-utils@1.2.0':
     resolution: {integrity: sha512-VmVq/8saCaPdesQmftPqbFtxJWrzxNGSQ+e8x8LLe3Hjm36pJ04Q8LeORGZkAeOhldoUX9seLGmSaHeXkIqoog==}
@@ -13083,7 +13083,7 @@ snapshots:
       sort-package-json: 3.6.0
       walk-sync: 3.0.0
 
-  '@ember/app-tsconfig@2.0.0': {}
+  '@ember/app-tsconfig@2.1.0': {}
 
   '@ember/edition-utils@1.2.0': {}
 

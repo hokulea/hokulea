@@ -6,7 +6,7 @@ settings:
 
 overrides:
   '@glimmer/component': ^2.0.0
-  ember-resources: 7.0.7
+  ember-resources: 7.1.0
 
 importers:
 
@@ -6272,13 +6272,15 @@ packages:
       ember-source:
         optional: true
 
-  ember-resources@7.0.7:
-    resolution: {integrity: sha512-0tEfLTi9hHNwZaBsTjLf+by+YXHL4Zj2VITLfFkcqJiwHIIsBnOddxtTSrjRmYLJd6L3JXfaMcVdUwT+B050Ww==}
+  ember-resources@7.1.0:
+    resolution: {integrity: sha512-3Pt/bhXeG6ACHgsDi03R00BH29Tso4j08yFNnQB/h/SZr06zjByQdatlB1YmCI0ebRDU1Z0wZA6c3EtiSQKkkA==}
     peerDependencies:
       '@glimmer/component': ^2.0.0
       '@glint/template': '>= 1.0.0'
     peerDependenciesMeta:
       '@glimmer/component':
+        optional: true
+      '@glint/template':
         optional: true
 
   ember-rfc176-data@0.3.18:
@@ -14014,7 +14016,7 @@ snapshots:
     dependencies:
       '@hokulea/pahu': 0.2.0
       ember-modifier: 4.2.2(@babel/core@7.29.16)
-      ember-resources: 7.0.7(@glimmer/component@2.0.0)(@glint/template@1.7.3)
+      ember-resources: 7.1.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)
     transitivePeerDependencies:
       - '@babel/core'
       - '@glimmer/component'
@@ -18385,13 +18387,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  ember-resources@7.0.7(@glimmer/component@2.0.0)(@glint/template@1.7.3):
+  ember-resources@7.1.0(@glimmer/component@2.0.0)(@glint/template@1.7.3):
     dependencies:
       '@embroider/addon-shim': 1.10.2
-      '@embroider/macros': 1.19.6(@glint/template@1.7.3)
-      '@glint/template': 1.7.3
     optionalDependencies:
       '@glimmer/component': 2.0.0
+      '@glint/template': 1.7.3
     transitivePeerDependencies:
       - supports-color
 
@@ -18537,7 +18538,7 @@ snapshots:
       '@glimmer/component': 2.0.0
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
       ember-modifier: 4.2.2(@babel/core@7.29.16)
-      ember-resources: 7.0.7(@glimmer/component@2.0.0)(@glint/template@1.7.3)
+      ember-resources: 7.1.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)
       tracked-built-ins: 4.1.0(@babel/core@7.29.16)
     transitivePeerDependencies:
       - '@babel/core'

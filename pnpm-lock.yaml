@@ -151,7 +151,7 @@ importers:
         version: 2.3.0(@babel/core@7.29.16)
       ember-aria-voyager:
         specifier: ^1.2.1
-        version: 1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2)
+        version: 1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2)
       ember-stargate:
         specifier: ^1.0.2
         version: 1.0.2(@babel/core@7.29.16)(@glimmer/component@2.0.0)(@glint/template@1.7.3)
@@ -184,8 +184,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@glint/template@1.7.3)(ember-source@6.10.0(@glimmer/component@2.0.0)(rsvp@4.8.5))
       '@ember/test-helpers':
-        specifier: 5.4.1
-        version: 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+        specifier: 5.8.1
+        version: 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       '@embroider/addon-dev':
         specifier: ^8.2.0
         version: 8.2.0(@glint/template@1.7.3)(rollup@4.56.0)
@@ -260,7 +260,7 @@ importers:
         version: 6.3.0
       ember-command:
         specifier: 2.0.8
-        version: 2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3))
+        version: 2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3))
       ember-concurrency:
         specifier: 5.2.0
         version: 5.2.0(@babel/core@7.29.16)(@glint/template@1.7.3)
@@ -269,13 +269,13 @@ importers:
         version: 0.8.8
       ember-link:
         specifier: 3.5.0
-        version: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
+        version: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
       ember-modifier:
         specifier: 4.2.2
         version: 4.2.2(@babel/core@7.29.16)
       ember-qunit:
         specifier: ^9.2.1
-        version: 9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
+        version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
       ember-scoped-css:
         specifier: ^1.1.0
         version: 1.1.0(ember-template-lint@7.9.3)(webpack@5.104.1(esbuild@0.27.2))
@@ -392,8 +392,8 @@ importers:
         specifier: 4.0.1
         version: 4.0.1
       '@ember/test-helpers':
-        specifier: 5.4.1
-        version: 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+        specifier: 5.8.1
+        version: 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       '@embroider/broccoli-side-watch':
         specifier: 1.1.0
         version: 1.1.0
@@ -498,7 +498,7 @@ importers:
         version: 2.1.1
       ember-command:
         specifier: 2.0.8
-        version: 2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3))
+        version: 2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3))
       ember-concurrency:
         specifier: 5.2.0
         version: 5.2.0(@babel/core@7.29.16)(@glint/template@1.7.3)
@@ -510,7 +510,7 @@ importers:
         version: 0.8.8
       ember-link:
         specifier: 3.5.0
-        version: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
+        version: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
       ember-load-initializers:
         specifier: 2.1.2
         version: 2.1.2(@babel/core@7.29.16)
@@ -519,7 +519,7 @@ importers:
         version: 4.2.2(@babel/core@7.29.16)
       ember-qunit:
         specifier: ^9.2.1
-        version: 9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
+        version: 9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0)
       ember-resolver:
         specifier: 12.0.1
         version: 12.0.1(ember-source@5.12.0(@glimmer/component@2.0.0)(@glint/template@1.7.3)(rsvp@4.8.5)(webpack@5.104.1(esbuild@0.25.6)))
@@ -1741,8 +1741,8 @@ packages:
   '@ember/string@4.0.1':
     resolution: {integrity: sha512-VWeng8BSWrIsdPfffOQt/bKwNKJL7+37gPFh/6iZZ9bke+S83kKqkS30poo4bTGfRcMnvAE0ie7txom+iDu81Q==}
 
-  '@ember/test-helpers@5.4.1':
-    resolution: {integrity: sha512-BUdT91ra+QibEWAUwtZmvTGFoDHJCxDU+fkQENA8Zs0FR3pZiICxxP/fgdlNExCjjdm1letut7ENoueBuDdixQ==}
+  '@ember/test-helpers@5.8.1':
+    resolution: {integrity: sha512-Evows+qT/hbqPOT/LehKgNc7miVnMoHz84haOOnsr8iAK3MT+CCVUcpJ8BgHMr8GPn1HFtHt++Y296Bj0myoyQ==}
 
   '@ember/test-waiters@4.1.1':
     resolution: {integrity: sha512-HbK70JYCDJcGI0CrwcbjeL2QHAn0HLwa3oGep7mr6l/yO95U7JYA8VN+/9VTsWJTmKueLtWayUqEmGS3a3mVOg==}
@@ -13114,11 +13114,10 @@ snapshots:
 
   '@ember/string@4.0.1': {}
 
-  '@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)':
+  '@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)':
     dependencies:
       '@ember/test-waiters': 4.1.1(@glint/template@1.7.3)
       '@embroider/addon-shim': 1.10.2
-      '@embroider/macros': 1.19.6(@glint/template@1.7.3)
       '@simple-dom/interface': 1.4.0
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
       dom-element-descriptors: 0.5.1
@@ -17791,14 +17790,14 @@ snapshots:
 
   electron-to-chromium@1.5.267: {}
 
-  ember-aria-voyager@1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2):
+  ember-aria-voyager@1.2.1(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(sinon@21.0.2):
     dependencies:
       '@embroider/addon-shim': 1.10.2
       aria-voyager: 1.2.0
       dom-element-descriptors: 0.5.1
       ember-modifier: 4.2.2(@babel/core@7.29.16)
     optionalDependencies:
-      '@ember/test-helpers': 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+      '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       sinon: 21.0.2
     transitivePeerDependencies:
       - '@babel/core'
@@ -18235,16 +18234,16 @@ snapshots:
       - walrus
       - whiskers
 
-  ember-command@2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)):
+  ember-command@2.0.8(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)(ember-element-helper@0.8.8)(ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)):
     dependencies:
       '@embroider/addon-shim': 1.10.2
       '@embroider/macros': 1.19.6(@glint/template@1.7.3)
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
       ember-element-helper: 0.8.8
-      ember-link: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
+      ember-link: 3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3)
       ember-sweet-owner: 1.0.1(@glint/template@1.7.3)
     optionalDependencies:
-      '@ember/test-helpers': 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+      '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
     transitivePeerDependencies:
       - '@babel/core'
       - '@glint/template'
@@ -18323,9 +18322,9 @@ snapshots:
       - '@glint/template'
       - supports-color
 
-  ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3):
+  ember-link@3.5.0(@babel/core@7.29.16)(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(@glint/template@1.7.3):
     dependencies:
-      '@ember/test-helpers': 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+      '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       '@embroider/addon-shim': 1.10.2
       '@embroider/macros': 1.19.6(@glint/template@1.7.3)
       decorator-transforms: 2.3.0(@babel/core@7.29.16)
@@ -18369,9 +18368,9 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  ember-qunit@9.2.1(@ember/test-helpers@5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0):
+  ember-qunit@9.2.1(@ember/test-helpers@5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3))(qunit@3.0.0):
     dependencies:
-      '@ember/test-helpers': 5.4.1(@babel/core@7.29.16)(@glint/template@1.7.3)
+      '@ember/test-helpers': 5.8.1(@babel/core@7.29.16)(@glint/template@1.7.3)
       '@embroider/addon-shim': 1.10.2
       qunit: 3.0.0
       qunit-theme-ember: 1.0.0

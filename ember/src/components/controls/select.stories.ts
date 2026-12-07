@@ -52,3 +52,25 @@ export const Showcase = {
     }
   }
 };
+
+export const Multiple = {
+  render: (args: Args) => ({
+    template: hbs`
+      <Select @multiple={{true}} @update={{this.update}} @disabled={{this.disabled}} as |l|>
+        {{#each (array 'Apple' 'Banana' 'Pineapple') as |i|}}
+          <l.Option @value={{i}}>{{i}}</l.Option>
+        {{/each}}
+      </Select>
+    `,
+    context: {
+      ...parseArgs(args),
+      update: action('update')
+    }
+  }),
+  argTypes: {
+    disabled: {
+      name: 'Disabled',
+      control: 'boolean'
+    }
+  }
+};

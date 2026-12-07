@@ -34,11 +34,8 @@
 
   display: inline-flex;
   align-items: center;
-
   height: auto;
   padding: 0;
-
-  vertical-align: middle;
 
   & > .input {
     flex-grow: 1;

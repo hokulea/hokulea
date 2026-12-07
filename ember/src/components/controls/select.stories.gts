@@ -32,7 +32,13 @@ function parseArgs(args: Args): Args {
 
 export const Showcase: StoryObj<Args> = {
   render: (args) => <template>
-    <Select @update={{args.update}} @disabled={{args.disabled}} as |l|>
+    <Select
+      @update={{args.update}}
+      @multiple={{args.multiple}}
+      @spacing={{args.spacing}}
+      @disabled={{args.disabled}}
+      as |l|
+    >
       {{#each (array "Apple" "Banana" "Pineapple") as |i|}}
         <l.Option @value={{i}}>{{i}}</l.Option>
       {{/each}}

@@ -1,156 +1,69 @@
-/*
-  Select.
-
-  .select is the single entry and matches both flavors directly: the native
-  <select class="select"> and the polyfill
-  <customizable-select-polyfill class="select">. There is no wrapper element;
-  the box styling lives on the control itself. Shared parts are declared once;
-  flavor-specific parts nest through :is(select) and
-  :is(customizable-select-polyfill).
-  The open panel copies the .menu popover surface from menu.css (padding,
-  border, radius, background) and the menu's item styling for the option
-  rows; the width (max-content plus anchor minimum, menu is fit-content) and
-  positioning (position-area) are select-specific. No animation.
-
-  Flavors:
-  - native: appearance: base-select under @supports. Single renders the plain
-    <select> (its built-in button shows the selected option live); multiple
-    adds the author <button><selectedcontent> for the chip row and the
-    dropdown mode of whatwg/html#12069 through size=1
-  - polyfill: the vendored customizable-select-polyfill elements mirror the
-    same structure in the shadow, exposed through ::part(picker). Document
-    rules win over the vendored :host styles at equal specificity, which is
-    how the shadow chrome (border, padding, disclosure marker) gets
-    overridden
-
-  The mixins hold the shared geometry and surfaces so one set of declarations
-  serves both flavors until customizable select (including the multiple
-  dropdown mode) is available everywhere; the polyfill-side applications then
-  get dropped with the polyfill. The nested &[multiple] block adds only
-  what multiple needs: the ghost line for the empty state and the selected
-  values mirrored into the box.
-*/
-
 /* ── select mixins ───────────────────────────────────────────────────────── */
 
 /* icon assets, applied on the .select element */
 @mixin --select-icons {
   --select-checkmark: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="none" d="M0 0h256v256H0z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m40 144 56 56L224 72"/></svg>');
   --select-remove: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200.04,56l-72,72-72-72a8,8,0,0,0-11.31,11.31L116.73,128,44.72,200a8,8,0,0,0,11.32,11.31l72-72,72,72a8,8,0,0,0,11.31-11.31L142.34,128l72-72A8,8,0,0,0,200.04,56Z"/></svg>');
+  --caret-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg>');
 }
 
-/*
-  The inset inside the control's border. No sizing properties: the box gets
-  its height from the padding plus exactly one line, matching the
-  select/input/button height. The padding-inline-end reserves the room the
-  caret ::after needs. The line-height mirrors .input's compacted line box:
-  the reset's `font: inherit` hands the select the document rhythm (~1.25), so
-  one line would render taller than the input's `line-height: 1em` even with
-  identical padding.
-*/
-@mixin --select-inset {
-  min-inline-size: 0;
+@mixin --select-picker-icon {
+  pointer-events: none;
+  content: '';
 
-  /* undo the vendored :host floor (min 24px plus 1lh) and any UA minimum,
-     so the box is padding plus one line only */
-  min-block-size: 0;
-  padding-block: var(--spacing-primitive-1);
-  padding-inline: var(--spacing-primitive-1);
+  display: block;
+  align-self: center;
 
-  line-height: 1em;
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: auto;
+
+  background: currentcolor;
+
+  mask: var(--caret-down) center center / 100% auto no-repeat;
 }
 
-/* let wrappers disappear from layout so their children join the box row */
-@mixin --select-contents {
-  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
-  display: contents;
-}
-
-/*
-  The open panel surface, applied to the native ::picker(select) and to the
-  polyfill ::part(picker) alike. Copied from the .menu popover in menu.css:
-  same padding, border, radius, background. Not copied: the menu's
-  fit-content width (see the max-content comment below, fit-content truncated
-  options inside this scroll container) and the open-state translate (that
-  only cancels the menu's --popover-distance margins, which the picker does
-  not use; it anchors through position-area). The anchor-size minimum and the
-  scroll pair (overflow, max-block-size) are select-specific for a list
-  panel.
-*/
 @mixin --select-popover {
+  @apply --menu-surface;
+
+  position-area: bottom span-right;
+  position-try: flip-block;
+
   overflow: auto;
 
   box-sizing: border-box;
 
-  /* panel floor is the option content (max-content; fit-content would clamp
-     to the trigger inside the overflow container and truncate wide options)
-     plus the anchor minimum, so it grows to a stretched or chip-wide
-     trigger; both modes, both flavors */
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   width: max-content;
   min-inline-size: anchor-size(self-inline);
   max-block-size: min(18lh, 70vb);
   margin: 0;
-  padding: var(--spacing-container-3);
-  border: var(--control-border);
-  border-radius: var(--shape-radius-container);
 
-  background-color: var(--surface-popover);
 }
 
-/*
-  Picker anchoring, select-specific (the menu positions through popover.css):
-  bottom-right of the control with a flip-block fallback so the panel moves
-  above when there is no room below. Native anchors implicitly, the polyfill
-  through the anchor-name from the vendored shadow.
-*/
-@mixin --select-panel {
-  position-area: bottom span-right;
-  position-try: flip-block;
-}
-
-/*
-  The menu's container layout (.menu: display flex, column, no gap, the row
-  distance comes from the items' padding-block alone). Open-state only on
-  purpose: a display value in a document rule on a picker/popover element
-  beats the UA's display: none for the closed state, which would leave the
-  panel permanently visible. Same reason the menu scopes its selector to
-  [popover]:popover-open. */
-@mixin --select-panel-layout {
+@mixin --select-popover-opened {
   display: flex;
   flex-direction: column;
 }
 
-/*
-  One option row in the open panel, native option or polyfill -option alike.
-  Copied from the menu's item block (:where([role="menuitem"]...)): reset,
-  inline-flex with a primitive-3 gap, primitive-4/3 padding, the inner radius,
-  control text color, no wrap. grid-template-columns: subgrid is left out, it
-  only applies inside the menu's grid. line-height restores the document
-  reading rhythm after --select-inset compacted the closed control's line box.
-*/
 @mixin --select-option {
-  all: unset;
-
-  cursor: default;
-
-  display: inline-flex;
-  gap: var(--spacing-primitive-3);
-
-  padding-block: var(--spacing-primitive-4);
-  padding-inline: var(--spacing-primitive-3);
-  border-radius: calc(var(--shape-radius-container) - var(--spacing-container-3) / 2);
+  @apply --menu-item;
 
   line-height: var(--line-height);
-  color: var(--control-text);
-  text-wrap: nowrap;
-}
 
-/* pointer and keyboard highlight for rows; declared as its own mixin so the
-   application can order it after --select-selected and keep the hover state
-   visible on already selected rows */
-@mixin --select-hover {
-  background-color: var(--control-hover-background);
-  outline: none;
+  &:disabled {
+    @apply --menu-item-disabled;
+  }
+
+  &:checked,
+  &.checked {
+    @apply --select-selected;
+  }
+
+  &:hover,
+  &:focus-visible {
+    @apply --menu-item-hover;
+  }
 }
 
 /* the fill that marks a value as selected, on rows and selected values */
@@ -230,28 +143,15 @@
 
 /* ── applications ────────────────────────────────────────────────────────── */
 
-/*
-  .select is the single entry: it matches the native <select> and the
-  polyfill custom element alike. Shared parts are declared once; flavor-only
-  parts nest through :is(select) / :is(customizable-select-polyfill) or group
-  the two flavors' selectors with :is(...) around a mixin.
-*/
-
 .select {
   @apply --control;
-  @apply --focus-within;
-
-  /* the control is the focus target itself (select element / polyfill host),
-     so its own :focus-visible ring must survive the focus-within reset;
-     applied after it so the equal-specificity tie resolves in favor */
   @apply --focus;
+  @apply --focus-within;
+  @apply --spacing-primitive-square;
   @apply --select-icons;
-  @apply --select-inset;
 
   cursor: default;
   user-select: none;
-
-  position: relative;
 
   overflow: hidden;
   display: inline-flex;
@@ -259,64 +159,73 @@
   gap: var(--spacing-primitive-2);
   align-items: center;
 
-  /* trigger caret (Phosphor caret-down) */
-  &::after {
-    --caret-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg>');
+  min-inline-size: 0;
+  min-block-size: 0;
 
-    pointer-events: none;
-    content: '';
+  line-height: 1em;
 
-    display: block;
-    align-self: center;
-
-    width: 1rem;
-    height: 1rem;
-
-    /* flex item, not abspos: a hugging inline-flex trigger has no free space
-       so the caret sits after the selected content, while a block/flex
-       (dictated) trigger has, and the caret goes to the inline end */
-    margin-inline-start: auto;
-
-    background: currentcolor;
-
-    mask: var(--caret-down) center center / 100% auto no-repeat;
+  /* Opt-in Native */
+  @supports (appearance: base-select) {
+    &:is(select) {
+      appearance: base-select;
+    }
   }
 
-  /* the select button (native) loses its UA button chrome */
+  /* Button with selectedcontent */
   & > button {
     all: unset;
   }
 
-  /* wrappers whose children join the box row directly */
   & > button,
   :is(selectedcontent, customizable-select-polyfill-selectedcontent) {
-    @apply --select-contents;
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    display: contents;
   }
 
-  /* option rows in the open panel, both flavors; state rules are ordered
-     base -> selected -> hover so hovering or focusing a selected row stays
-     visibly different (nested rules compile in source order, and the later
-     equal-specificity hover wins) */
+  /* Picker Icon */
+  @supports (appearance: base-select) {
+    &:is(select)::picker-icon {
+      @apply --select-picker-icon;
+    }
+  }
+
+  &:is(customizable-select-polyfill)::after {
+    @apply --select-picker-icon;
+  }
+
+  /* Picker */
+  @supports (appearance: base-select) {
+    &:is(select) {
+      &::picker(select) {
+        appearance: base-select;
+
+        @apply --select-popover;
+      }
+
+      &:open::picker(select) {
+        @apply --select-popover-opened;
+      }
+    }
+  }
+
+  &:is(customizable-select-polyfill) {
+    &::part(picker) {
+      @apply --select-popover;
+    }
+
+    &.open::part(picker) {
+      @apply --select-popover-opened;
+    }
+  }
+
+  /* Option */
   :is(option:not(selectedcontent option), customizable-select-polyfill-option:not([data-polyfill-clone])) {
     @apply --select-option;
 
-    &:disabled {
-      color: var(--control-disabled-text);
-    }
 
-    &:checked,
-    &.checked {
-      @apply --select-selected;
-    }
-
-    &:hover,
-    &:focus-visible {
-      @apply --select-hover;
-    }
   }
 
-  /* the check column: native ::checkmark (exists only on checked options),
-     polyfill a light-side ::before hidden while unchecked */
+  /* Option checkmark */
   option:not(selectedcontent option)::checkmark {
     @apply --select-check-icon;
   }
@@ -331,61 +240,12 @@
     }
   }
 
-  /* native flavor: opt in to the customizable rendering; the ::after caret
-     is the arrow, so the native picker icon is hidden to avoid a double
-     arrow. The picker pseudo-element only exists where supported. */
-  @supports (appearance: base-select) {
-    &:is(select) {
-      appearance: base-select;
-
-      &::picker-icon {
-        display: none;
-      }
-
-      &::picker(select) {
-        appearance: base-select;
-
-        @apply --select-popover;
-
-        @apply --select-panel;
-      }
-
-      &:open::picker(select) {
-        @apply --select-panel-layout;
-      }
-    }
-  }
-
-  /* polyfill flavor: the panel lives in the shadow, styled through the part;
-     .open is maintained by the vendored toggle listener */
-  &:is(customizable-select-polyfill) {
-    &::part(picker) {
-      @apply --select-popover;
-
-      @apply --select-panel;
-    }
-
-    &.open::part(picker) {
-      @apply --select-panel-layout;
-    }
-  }
-
-  /* multiple mode: the ghost line and the selected values */
+  /* multiple mode */
   &[multiple] {
-    /* the ghost line carries the single-line height when nothing is selected,
-       as content and never a size property */
-
-    /* &:not(:has(customizable-select-polyfill-option.checked))::before {
+    /* the ghost before carries the line-height. Only visible when no option is selected */
+    &:not(:has(customizable-select-polyfill-option.checked), :has(selectedcontent option:checked))::before {
       content: '\200B';
     }
-
-    &:not(:has(selectedcontent option:checked))::before {
-      content: '\200B';
-    } */
-
-    &:not(:has(customizable-select-polyfill-option.checked), :has(selectedcontent option:checked))::before {
-  content: '\200B';
-}
 
     /* native: the UA hides unchecked clones, checked ones become the chips */
     selectedcontent > option:checked {
@@ -407,10 +267,5 @@
         @apply --select-selected-value-remove;
       }
     }
-  }
-
-  &[data-spacing="-1"] {
-    padding-block: var(--spacing-primitive-1);
-    padding-inline: var(--spacing-primitive-1) calc(1em + var(--spacing-primitive-1) + var(--spacing-primitive-4));
   }
 }

@@ -2,18 +2,13 @@
   /* all: unset; */
   --popover-distance: var(--s-4);
 
-  user-select: none;
-
   display: flex;
   flex-direction: column;
 
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   width: fit-content;
-  padding: var(--spacing-container-3);
-  border: var(--control-border);
-  border-radius: var(--shape-radius-container);
 
-  background-color: var(--surface-popover);
+  @apply --menu-surface;
 
   &:popover-open {
     translate: 0 calc(var(--spacing-container-3) * -1 - var(--control-border-width));
@@ -29,29 +24,17 @@
   }
 
   :where([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]) {
-    all: unset;
+    @apply --menu-item;
 
-    cursor: default;
-
-    display: inline-flex;
     grid-template-columns: subgrid;
-    gap: var(--spacing-primitive-3);
-
-    padding-block: var(--spacing-primitive-4);
-    padding-inline: var(--spacing-primitive-3);
-    border-radius: calc(var(--shape-radius-container) - var(--spacing-container-3) / 2);
-
-    color: var(--control-text);
-    text-wrap: nowrap;
 
     &[aria-disabled="disabled"] {
-      color: var(--control-disabled-text);
+      @apply --menu-item-disabled;
     }
 
     &:focus-visible,
     &:hover {
-      background-color: var(--control-hover-background);
-      outline: none;
+      @apply --menu-item-hover;
     }
 
     &[aria-haspopup]::after {

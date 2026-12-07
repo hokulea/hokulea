@@ -24,8 +24,15 @@ function noop() {
 }
 
 <template>
-  <Page @title="Inputs">
+  <style scoped>
+    .select {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-container-2);
+    }
+  </style>
 
+  <Page @title="Inputs">
     <Section @title="Text">
       <p>
         <TextInput />
@@ -89,7 +96,27 @@ function noop() {
           <s.Option @value="Apple" />
           <s.Option @value="Pear" />
         </Select>
+
+        <Select @multiple={{true}} as |s|>
+          <s.Option @value="Banana" />
+          <s.Option @value="Apple" />
+          <s.Option @value="Pear" />
+        </Select>
       </p>
+
+      <div class="select">
+        <Select as |s|>
+          <s.Option @value="Banana" />
+          <s.Option @value="Apple" />
+          <s.Option @value="Pear" />
+        </Select>
+
+        <Select @multiple={{true}} as |s|>
+          <s.Option @value="Banana" />
+          <s.Option @value="Apple" />
+          <s.Option @value="Pear" />
+        </Select>
+      </div>
     </Section>
 
     <Section @title="Radio">
@@ -130,6 +157,16 @@ function noop() {
       <p>
         <TextInput />
         <DateInput @value="1970-01-01" />
+        <Select as |s|>
+          <s.Option @value="Banana" />
+          <s.Option @value="Apple" />
+          <s.Option @value="Pear" />
+        </Select>
+        <Select @multiple={{true}} as |s|>
+          <s.Option @value="Banana" />
+          <s.Option @value="Apple" />
+          <s.Option @value="Pear" />
+        </Select>
         <Button @push={{(noop)}}>Start</Button>
       </p>
     </Section>

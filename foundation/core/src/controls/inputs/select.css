@@ -1,6 +1,3 @@
-/* ── select mixins ───────────────────────────────────────────────────────── */
-
-/* icon assets, applied on the .select element */
 @mixin --select-icons {
   --select-checkmark: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="none" d="M0 0h256v256H0z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m40 144 56 56L224 72"/></svg>');
   --select-remove: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200.04,56l-72,72-72-72a8,8,0,0,0-11.31,11.31L116.73,128,44.72,200a8,8,0,0,0,11.32,11.31l72-72,72,72a8,8,0,0,0,11.31-11.31L142.34,128l72-72A8,8,0,0,0,200.04,56Z"/></svg>');
@@ -71,12 +68,6 @@
   background-color: var(--control-selected-background);
 }
 
-/*
-  The check column. Native: the ::checkmark pseudo-element, which only exists
-  on checked options. Polyfill: a light-side ::before that must be hidden when
-  the row is not checked (the vendored fork moved the checkmark out of the
-  option's shadow tree for this).
-*/
 @mixin --select-check-icon {
   content: '';
 
@@ -91,12 +82,6 @@
   mask: var(--select-checkmark) center / 100% no-repeat;
 }
 
-/*
-  A selected value: the rendered option inside the closed control. No block
-  padding and no UA minimum, so it stays within the single line the box
-  reserves. Selected values never wrap, so the box can never grow taller;
-  overflow clips horizontally instead.
-*/
 @mixin --select-selected-value {
   display: inline-flex;
   flex: none;
@@ -115,11 +100,6 @@
   @apply --select-selected;
 }
 
-/*
-  The × on a selected value: pointer-only shortcut. A native customizable
-  select has an inert select button, so keyboard removal unticks the row in
-  the panel or uses Backspace on the closed control; the span is aria-hidden
-  and never focusable. */
 @mixin --select-selected-value-remove {
   all: unset;
 

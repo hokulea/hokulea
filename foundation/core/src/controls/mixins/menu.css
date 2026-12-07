@@ -1,0 +1,35 @@
+@mixin --menu-surface {
+  user-select: none;
+
+  padding: var(--spacing-container-3);
+  border: var(--control-border);
+  border-radius: var(--shape-radius-container);
+
+  background-color: var(--surface-popover);
+}
+
+@mixin --menu-item {
+  all: unset;
+
+  cursor: default;
+
+  display: inline-flex;
+  gap: var(--spacing-primitive-3);
+
+  padding-block: var(--spacing-primitive-4);
+  padding-inline: var(--spacing-primitive-3);
+  border-radius: calc(var(--shape-radius-container) - var(--spacing-container-3) / 2);
+
+  color: var(--control-text);
+  text-wrap: nowrap;
+}
+
+/* pointer and keyboard highlight for rows */
+@mixin --menu-item-hover {
+  background-color: var(--control-hover-background);
+  outline: none;
+}
+
+@mixin --menu-item-disabled {
+  color: var(--control-disabled-text);
+}

@@ -121,10 +121,14 @@
     & > [part="menu"] > [popover] {
       pointer-events: none;
 
+      position: fixed;
+      inset: 0;
+
       flex-direction: column;
 
-      width: 100vw;
-      height: 100vh;
+      width: auto;
+      height: auto;
+      margin: 0;
 
       background-color: transparent;
 
@@ -152,6 +156,7 @@
         grid-template-columns: minmax(var(--spacing-container0),1fr) minmax(200px, 66vw) minmax(var(--spacing-container0),1fr);
         flex-grow: 1;
 
+        min-height: 0;
         padding-block: var(--spacing-container4);
 
         color: var(--typography-main);
@@ -216,4 +221,11 @@
       }
     }
   }
+}
+
+/* Keep the page from scrolling behind the opened menu. hidden on the root
+   propagates to the viewport and stops all scrolling; clip would only clip
+   the root box itself. */
+:root:has(.app-header [part="menu"] [popover]:popover-open) {
+  overflow: hidden;
 }

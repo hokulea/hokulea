@@ -60,13 +60,16 @@ export const popover = helper((_, { position, fallback = 'none', opened, closed 
       }
 
       element.setAttribute('popover', manual ? 'manual' : '');
-      element.dataset.position = position;
       element.dataset.fallback = fallback;
       // @ts-expect-error doesn't know that CSS yet
       element.style.anchorName = `--${state.id}`;
       // @ts-expect-error doesn't know that CSS yet
       element.style.positionArea = position;
       targetElement = element;
+
+      if (position) {
+        element.dataset.position = position;
+      }
 
       const toggleHandler = (event: ToggleEvent) => {
         state.opened = event.newState === 'open';

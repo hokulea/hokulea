@@ -8,35 +8,49 @@
   background-color: var(--surface-popover);
 }
 
-[popover][data-position] {
+@mixin --popover-position {
   position: absolute;
   inset: auto;
 }
 
 [popover][data-position~="top"] {
+  @apply --popover-position;
+
   margin-block-end: var(--popover-distance);
 }
 
 [popover][data-position~="left"] {
+  @apply --popover-position;
+
   margin-inline-end: var(--popover-distance);
 }
 
 [popover][data-position~="right"] {
+  @apply --popover-position;
+
   margin-inline-start: var(--popover-distance);
 }
 
 [popover][data-position~="bottom"] {
+  @apply --popover-position;
+
   margin-block-start: var(--popover-distance);
 }
 
 [popover][data-fallback="flip-inline"] {
+  @apply --popover-position;
+
   position-try: flip-inline;
 }
 
 [popover][data-fallback="flip-block"] {
+  @apply --popover-position;
+
   position-try: flip-block;
 }
 
 [popover][data-fallback="flip-start"] {
+  @apply --popover-position;
+
   position-try: flip-start;
 }

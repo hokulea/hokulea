@@ -48,6 +48,7 @@ export class SelectField<
     >
       <Select
         @value={{asString f.value}}
+        @multiple={{@multiple}}
         @update={{this.setValue f.setValue}}
         @disabled={{@disabled}}
         name={{@name}}

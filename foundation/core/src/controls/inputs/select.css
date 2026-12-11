@@ -1,55 +1,251 @@
+@mixin --select-icons {
+  --select-checkmark: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="none" d="M0 0h256v256H0z"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m40 144 56 56L224 72"/></svg>');
+  --select-remove: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M200.04,56l-72,72-72-72a8,8,0,0,0-11.31,11.31L116.73,128,44.72,200a8,8,0,0,0,11.32,11.31l72-72,72,72a8,8,0,0,0,11.31-11.31L142.34,128l72-72A8,8,0,0,0,200.04,56Z"/></svg>');
+  --caret-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg>');
+}
+
+@mixin --select-picker-icon {
+  pointer-events: none;
+  content: '';
+
+  display: block;
+  align-self: center;
+
+  width: 1rem;
+  height: 1rem;
+  margin-inline-start: auto;
+
+  background: currentcolor;
+
+  mask: var(--caret-down) center center / 100% auto no-repeat;
+}
+
+@mixin --select-popover {
+  @apply --menu-surface;
+
+  position-area: bottom span-right;
+  position-try: flip-block;
+
+  overflow: auto;
+
+  box-sizing: border-box;
+
+  /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+  width: max-content;
+  min-inline-size: anchor-size(self-inline);
+  max-block-size: min(18lh, 70vb);
+  margin: 0;
+
+}
+
+@mixin --select-popover-opened {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin --select-option {
+  @apply --menu-item;
+
+  line-height: var(--line-height);
+
+  &:disabled {
+    @apply --menu-item-disabled;
+  }
+
+  &:checked,
+  &.checked {
+    @apply --select-selected;
+  }
+
+  &:hover,
+  &:focus-visible {
+    @apply --menu-item-hover;
+  }
+}
+
+/* the fill that marks a value as selected, on rows and selected values */
+@mixin --select-selected {
+  background-color: var(--control-selected-background);
+}
+
+@mixin --select-check-icon {
+  content: '';
+
+  display: block;
+  align-self: center;
+
+  inline-size: 1rem;
+  block-size: 1rem;
+
+  background: currentcolor;
+
+  mask: var(--select-checkmark) center / 100% no-repeat;
+}
+
+@mixin --select-selected-value {
+  display: inline-flex;
+  flex: none;
+  gap: var(--spacing-primitive-4);
+  align-items: center;
+
+  min-block-size: 0;
+  padding-block: 0;
+  padding-inline: var(--spacing-primitive-3);
+  border-radius: var(--shape-radius-primitive);
+
+  color: var(--control-text);
+
+  outline: solid 0.2em var(--control-selected-background);
+
+  @apply --select-selected;
+}
+
+@mixin --select-selected-value-remove {
+  all: unset;
+
+  cursor: pointer;
+
+  display: inline-block;
+  flex: none;
+
+  inline-size: 0.75em;
+  block-size: 0.75em;
+
+  opacity: 0.6;
+  background: currentcolor;
+
+  mask: var(--select-remove) center center / 100% no-repeat;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+/* ── applications ────────────────────────────────────────────────────────── */
+
 .select {
   @apply --control;
   @apply --focus-within;
+  @apply --focus;
+  @apply --spacing-primitive-square;
+  @apply --select-icons;
 
+  cursor: default;
   user-select: none;
 
-  position: relative;
-
+  overflow: hidden;
   display: inline-flex;
-  gap: var(--spacing-primitive-4);
+  flex-wrap: nowrap;
+  gap: var(--spacing-primitive-2);
+  align-items: center;
 
-  padding-block: 0;
-  padding-inline: var(--spacing-primitive0);
+  min-inline-size: 0;
+  min-block-size: 0;
 
-  &::after {
-    --chevron-up-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z"></path></svg>');
+  line-height: 1em;
 
-    pointer-events: none;
-    content: '';
-
-    position: absolute;
-    right: var(--spacing-primitive0);
-
-    display: block;
-    align-self: center;
-
-    width: 1rem;
-    height: 1rem;
-
-    background: currentcolor;
-
-    mask: var(--chevron-up-down) center center / 100% auto no-repeat;
+  /* Opt-in Native */
+  @supports (appearance: base-select) {
+    &:is(select) {
+      appearance: base-select;
+    }
   }
 
-  select {
+  /* Button with selectedcontent */
+  & > button {
     all: unset;
-
-    width: 100%;
-
-    /* padding-block: var(--spacing-primitive0); */
-
-    padding-block: calc(var(--spacing-primitive0) - var(--control-border-width));
-    padding-inline-end: calc(1em + var(--spacing-primitive-4));
-
-    appearance: none;
   }
 
-  &[data-spacing="-1"] {
-    padding-inline: var(--spacing-primitive-1);
+  & > button,
+  :is(selectedcontent, customizable-select-polyfill-selectedcontent) {
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    display: contents;
+  }
 
-    select {
-      padding-block: var(--spacing-primitive-1);
+  /* Picker Icon */
+  @supports (appearance: base-select) {
+    &:is(select)::picker-icon {
+      @apply --select-picker-icon;
+    }
+  }
+
+  &:is(customizable-select-polyfill)::after {
+    @apply --select-picker-icon;
+  }
+
+  /* Picker */
+  @supports (appearance: base-select) {
+    &:is(select) {
+      &::picker(select) {
+        appearance: base-select;
+
+        @apply --select-popover;
+      }
+
+      &:open::picker(select) {
+        @apply --select-popover-opened;
+      }
+    }
+  }
+
+  &:is(customizable-select-polyfill) {
+    &::part(picker) {
+      @apply --select-popover;
+    }
+
+    &.open::part(picker) {
+      @apply --select-popover-opened;
+    }
+  }
+
+  /* Option */
+  :is(option:not(selectedcontent option), customizable-select-polyfill-option:not([data-polyfill-clone])) {
+    @apply --select-option;
+
+
+  }
+
+  /* Option checkmark */
+  option:not(selectedcontent option)::checkmark {
+    @apply --select-check-icon;
+  }
+
+  customizable-select-polyfill-option:not([data-polyfill-clone]) {
+    &::before {
+      @apply --select-check-icon;
+    }
+
+    &:not(.checked)::before {
+      visibility: hidden;
+    }
+  }
+
+  /* multiple mode */
+  &[multiple] {
+    /* the ghost before carries the line-height. Only visible when no option is selected */
+    &:not(:has(customizable-select-polyfill-option.checked), :has(selectedcontent option:checked))::before {
+      content: '\200B';
+    }
+
+    /* native: the UA hides unchecked clones, checked ones become the chips */
+    selectedcontent > option:checked {
+      @apply --select-selected-value;
+    }
+
+    /* polyfill: every option is cloned, unchecked clones stay invisible; the ×
+       removes the value, in native removal happens by un-ticking the row in
+       the picker instead */
+    customizable-select-polyfill-option[data-polyfill-clone] {
+      cursor: pointer;
+      display: none;
+
+      &.checked {
+        @apply --select-selected-value;
+      }
+
+      .select-selected-value-remove {
+        @apply --select-selected-value-remove;
+      }
     }
   }
 }

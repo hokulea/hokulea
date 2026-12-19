@@ -28,7 +28,7 @@ export interface OptionSignature {
 
 const Option: TOC<OptionSignature> = <template>
   {{#let (element (if @polyfill "customizable-select-polyfill-option" "option")) as |Tag|}}
-    <Tag value={{@value}} selected={{(@isSelected @value)}} ...attributes>
+    <Tag value={{@value}} selected={{@isSelected @value}} ...attributes>
       {{#if (has-block)}}
         {{yield}}
       {{else}}
@@ -132,7 +132,6 @@ export class Select extends Component<SelectSignature> {
       >
         {{#if this.rendersButton}}
           {{! the button is the select button of the customizable select, not nested interactive content }}
-          {{! template-lint-disable-next-line no-nested-interactive }}
           <button type="button"><SelectedContent /></button>
         {{/if}}
 

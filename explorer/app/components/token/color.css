@@ -18,10 +18,10 @@
 }
 
 .value {
-  composes: value from "./props";
+  composes: value from './props';
   margin-inline-start: auto;
 }
 
 .description {
-  composes: description from "./props";
+  composes: description from './props';
 }

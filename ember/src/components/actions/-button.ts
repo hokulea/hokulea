@@ -1,7 +1,8 @@
 import { Link } from 'ember-link';
 
-import type { IconAsset } from '../graphics/icon.gts';
 import type { Importance, Intent, Spacing } from '@hokulea/tokens';
+
+import type { IconAsset } from '../graphics/icon.gts';
 import type { CommandAction } from 'ember-command';
 
 const LINK_PROPERTIES = [

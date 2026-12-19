@@ -1,6 +1,5 @@
 import './styles/app.css';
 
-/* eslint-disable ember/no-at-ember-render-modifiers */
 // @ts-expect-error filepath mismatch
 import didInsert from '@ember/render-modifiers/addon/modifiers/did-insert';
 // @ts-expect-error filepath mismatch
@@ -20,11 +19,10 @@ type RenderModifier = ModifierLike<{
   };
 }>;
 
-import EmberRouter from '@ember/routing/router';
-
-import EmberApp from 'ember-strict-application-resolver';
-
 import '@hokulea/core/style.css';
+
+import EmberRouter from '@ember/routing/router';
+import EmberApp from 'ember-strict-application-resolver';
 
 import { hokuleaRegistry } from '../src/registry';
 
@@ -34,7 +32,6 @@ class Router extends EmberRouter {
 }
 
 Router.map(function () {
-  /* eslint-disable @typescript-eslint/no-invalid-this */
   this.route('actions', function () {
     this.route('groups');
   });
@@ -55,7 +52,6 @@ Router.map(function () {
     this.route('pagination');
     this.route('tab-nav');
   });
-  /* eslint-enable @typescript-eslint/no-invalid-this */
 });
 
 export default class App extends EmberApp {

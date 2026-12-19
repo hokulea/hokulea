@@ -18,7 +18,7 @@ interface DataTableSignature {
 }
 
 function get(haystack: Record<string, ContentValue | ComponentLike>, key: string): ContentValue {
-  return key in haystack ? (haystack[key] as ContentValue) : '';
+  return Object.hasOwn(haystack, key) ? (haystack[key] as ContentValue) : '';
 }
 
 export const DataTable: TOC<DataTableSignature> = <template>

@@ -7,26 +7,26 @@
   > span {
     align-content: center;
 
-
     /* stylelint-disable-next-line no-descending-specificity */
     &:not(:first-child) {
       border-inline-start: var(--shape-stroke);
     }
   }
 
-  [part="page-size"] {
+  [part='page-size'] {
     padding-inline-start: var(--spacing-container-2);
   }
 
-  [part="items"] {
+  [part='items'] {
     flex-grow: 1;
     padding-inline: var(--spacing-container-2);
   }
 
-  [part="page"] {
+  [part='page'] {
     padding-inline: var(--spacing-container-2);
 
-    &:has(span), &:has(input) {
+    &:has(span),
+    &:has(input) {
       padding-inline-start: 0;
     }
 
@@ -36,7 +36,7 @@
     }
   }
 
-  [part="nav"] {
+  [part='nav'] {
     > button {
       border-radius: 0;
 
@@ -47,7 +47,7 @@
   }
 
   /* stylelint-disable-next-line no-descending-specificity */
-  :is([part="page-size"], [part="page"]) > :is(span, input) {
+  :is([part='page-size'], [part='page']) > :is(span, input) {
     border-color: var(--surface-container);
     border-radius: 0;
     background: var(--surface-container);
@@ -59,7 +59,7 @@
   }
 
   /* stylelint-disable-next-line no-descending-specificity */
-  :is([part="page-size"], [part="page"]) > span {
+  :is([part='page-size'], [part='page']) > span {
     border: 0;
   }
 }

@@ -39,7 +39,7 @@ export default {
 function parseArgs(args: StoryArgs): StoryArgs {
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     disabled: parseOptionalBooleanArg(args.disabled)
   };
 }
@@ -47,7 +47,7 @@ function parseArgs(args: StoryArgs): StoryArgs {
 function parseArgsWithIcon(args: StoryArgs & { icon: string }): StoryArgs & { icon: string } {
   return {
     ...parseArgs(args),
-    icon: getIconSvg(args.icon as string) as string
+    icon: getIconSvg(args.icon) as string
   };
 }
 
@@ -77,7 +77,7 @@ export const Showcase: StoryObj<StoryArgs> = {
       }
     ]
   },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call
+
   decorators: [(story, { args }) => story({ args: parseArgs(args) })]
 };
 

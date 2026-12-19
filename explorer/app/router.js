@@ -1,5 +1,4 @@
 import EmberRouter from '@ember/routing/router';
-
 import config from '@hokulea/explorer/config/environment';
 
 export default class Router extends EmberRouter {

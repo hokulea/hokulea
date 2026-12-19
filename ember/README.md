@@ -171,7 +171,7 @@ module.exports = function (defaults) {
       webpack: {
         plugins: [new GlimmerScopedCSSWebpackPlugin(), iconify]
       }
-    },
+    }
   });
 
   const { maybeEmbroider } = require('@embroider/test-setup');
@@ -202,7 +202,7 @@ import Unicycle from '~icons/custom/unicycle';
 import Activity from '~icons/ph/activity';
 
 <template>
-  Do some 
+  Do some
   <Icon @icon={{Unicycle}} />
   <Icon @icon={{Activity}} />
 </template>
@@ -211,7 +211,7 @@ import Activity from '~icons/ph/activity';
 Or with svg-jar:
 
 ```hbs
-Do some 
-<Icon @icon={{svg-jar "unicycle"}} />
-<Icon @icon={{svg-jar "activity"}} />
+Do some
+<Icon @icon={{svg-jar 'unicycle'}} />
+<Icon @icon={{svg-jar 'activity'}} />
 ```

@@ -80,14 +80,15 @@ module('Rendering | Actions | <RadioButtonGroup>', function (hooks) {
 
     test('@value is reactive', async function (assert) {
       const update = sinon.spy();
-      const ctx = new (class {
+      // eslint-disable-next-line unicorn/no-unreadable-new-expression
+      const context = new (class {
         // @ts-expect-error known problem, decorators don't work here
         @tracked value: unknown = 'a';
       })();
 
       await render(
         <template>
-          <RadioButtonGroup @value={{ctx.value}} @update={{update}} as |rg|>
+          <RadioButtonGroup @value={{context.value}} @update={{update}} as |rg|>
             <rg.Button @value="a">A</rg.Button>
             <rg.Button @value="b">B</rg.Button>
           </RadioButtonGroup>
@@ -98,7 +99,7 @@ module('Rendering | Actions | <RadioButtonGroup>', function (hooks) {
 
       assert.dom(radioButtonGroup.$option[0]).hasAria('checked', 'true');
 
-      ctx.value = 'b';
+      context.value = 'b';
       await settled();
 
       assert.dom(radioButtonGroup.$option[0]).hasAria('checked', 'false');

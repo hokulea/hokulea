@@ -9,7 +9,7 @@ function getInitials(name: string) {
   }
 
   if (parts.length === 1) {
-    return name[0];
+    return name.at(0);
   }
 
   return '';

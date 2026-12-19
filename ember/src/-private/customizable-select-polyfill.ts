@@ -645,9 +645,7 @@ class CustomizableSelectPolyfill extends HTMLElement {
     const sources = [...this.options];
 
     for (const selectedcontent of this.descendantSelectedcontents) {
-      while (selectedcontent.firstChild) {
-        selectedcontent.firstChild.remove();
-      }
+      selectedcontent.replaceChildren();
 
       if (this.multiple) {
         for (const [index, option] of sources.entries()) {

@@ -1,8 +1,8 @@
 import { PageObject, selector as sel } from 'fractal-page-object';
 
 import { CheckboxPageObject } from '../choice.ts';
-import { InputPageObject } from '../input.ts';
 import { InputBuilderPageObject } from '../input-builder.ts';
+import { InputPageObject } from '../input.ts';
 import { ListPageObject } from '../list.ts';
 import { SelectPageObject } from '../select.ts';
 import { TextAreaPageObject } from '../text-area.ts';
@@ -60,7 +60,7 @@ export class FieldPageObject extends PageObject<HTMLDivElement | HTMLFieldSetEle
     }
 
     if (this.$input.element?.type === 'range') {
-      return this.$input as RangeInputPageObject;
+      return this.$input;
     }
 
     if (this.$input.element) {

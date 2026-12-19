@@ -16,11 +16,12 @@ import { eq, not } from '../../-private/helpers.ts';
 import type Owner from '@ember/owner';
 import type { WithBoundArgs } from '@glint/template';
 
-export const TabValue = Symbol('TabValue');
+export const TabValue: unique symbol = Symbol('TabValue');
 
 const attachValue = modifier((element, [value]) => {
   if (value) {
     // @ts-expect-error this is internal API
+    // eslint-disable-next-line unicorn/no-unsafe-property-key
     element[TabValue] = value;
   }
 });
@@ -72,7 +73,7 @@ class Tab extends Component<TabSignature> {
       as |id state|
     }}
       <Portal @target={{@tablist}}>
-        {{! template-lint-disable require-context-role }}
+        {{! eslint-disable ember/template-require-context-role }}
         <button
           type="button"
           role="tab"
@@ -134,14 +135,6 @@ export class Tabs extends Component<TabsSignature> {
   @tracked internalSelection?: Tab;
   @tracked activeItem?: Item;
 
-  get items() {
-    return this.tabs.map((t) => t.id);
-  }
-
-  get selection() {
-    return this.args.selection ?? this.internalSelection?.id;
-  }
-
   register = (tab: Tab) => {
     // eslint-disable-next-line ember/no-runloop
     next(() => {
@@ -167,6 +160,14 @@ export class Tabs extends Component<TabsSignature> {
   activateItem = (id: Item) => {
     this.activeItem = id;
   };
+
+  get items() {
+    return this.tabs.map((t) => t.id);
+  }
+
+  get selection() {
+    return this.args.selection ?? this.internalSelection?.id;
+  }
 
   <template>
     <div class="tabs" data-test-tabs>

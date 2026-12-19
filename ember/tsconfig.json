@@ -1,38 +1,18 @@
 {
   "extends": "@ember/app-tsconfig",
-  "include": [
-    "app",
-    "src/**/*",
-    "tests/**/*",
-    "types/**/*",
-    ".storybook/**/*"
-  ],
+  "include": ["app", "src/**/*", "tests/**/*", "types/**/*", ".storybook/**/*"],
   "compilerOptions": {
     "rootDir": ".",
     "allowImportingTsExtensions": true,
     "lib": ["esnext", "dom", "dom.iterable", "webworker.importscripts", "scripthost"],
     "paths": {
-      "#app/*": [
-        "./app/*"
-      ],
-      "#src": [
-        "./src/index.ts"
-      ],
-      "#src/*": [
-        "./src/*"
-      ],
-      "#storybook": [
-        "./src/-internal/storybook.ts"
-      ],
-      "#test-support": [
-        "./src/test-support/index.ts"
-      ],
-      "#test-support/*": [
-        "./src/test-support/*"
-      ],
-      "#tests/*": [
-        "./tests/*"
-      ]
+      "#app/*": ["./app/*"],
+      "#src": ["./src/index.ts"],
+      "#src/*": ["./src/*"],
+      "#storybook": ["./src/-internal/storybook.ts"],
+      "#test-support": ["./src/test-support/index.ts"],
+      "#test-support/*": ["./src/test-support/*"],
+      "#tests/*": ["./tests/*"]
     },
     "types": [
       "ember-source/types",

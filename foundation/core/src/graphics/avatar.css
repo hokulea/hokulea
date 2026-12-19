@@ -29,7 +29,7 @@
   }
 
   &:has(svg) {
-    translate: -0.1em .45em;
+    translate: -0.1em 0.45em;
     margin-inline: 0.075em;
     padding: 0;
   }

@@ -1,9 +1,8 @@
-import Component from '@glimmer/component';
-// eslint-disable-next-line ember/no-classic-components
 import EmberComponent from '@ember/component';
-import { service } from '@ember/service';
-
 import type Owner from '@ember/owner';
+import { service } from '@ember/service';
+import Component from '@glimmer/component';
+
 import type { TheemoService } from 'ember-theemo';
 
 interface Globals {
@@ -31,7 +30,6 @@ export default class StorybookComponent extends Component<StorybookArgs> {
     // render original story
     owner.register(
       'component:story',
-      // eslint-disable-next-line ember/no-classic-classes, ember/require-tagless-components
       EmberComponent.extend({
         layout: args.story.template,
         ...args.story.context

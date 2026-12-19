@@ -17,6 +17,7 @@ export default class ActionsRoute extends Component {
     fallback: 'none'
   };
 
+  // eslint-disable-next-line unicorn/no-this-outside-of-class
   changePosition: FormValidationHandler<typeof this.data> = ({ data }) => {
     this.data = data;
 

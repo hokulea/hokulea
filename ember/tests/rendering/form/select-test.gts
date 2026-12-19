@@ -169,7 +169,7 @@ module('Rendering | Form | <Form.Select>', function (hooks) {
     });
 
     test('renders selection', async function (assert) {
-      const fruitData = { favoriteFruit: `${items[1]?.id}` };
+      const fruitData = { favoriteFruit: String(items[1]?.id) };
 
       await render(
         <template>
@@ -225,7 +225,9 @@ module('Rendering | Form | <Form.Select>', function (hooks) {
         'control value reflects selection'
       );
 
-      assert.deepEqual(new FormData(formElement).getAll('fruits'), ['Apple', 'Pear']);
+      const formData = new FormData(formElement);
+
+      assert.deepEqual(formData.getAll('fruits'), ['Apple', 'Pear']);
     });
   });
 });

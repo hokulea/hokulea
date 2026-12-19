@@ -169,6 +169,7 @@ module('Rendering | Controls | <Tabs>', function (hooks) {
 
     test('@selection works', async (assert) => {
       const handleUpdate = sinon.spy();
+      // eslint-disable-next-line unicorn/no-unreadable-new-expression
       const context = new (class {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore

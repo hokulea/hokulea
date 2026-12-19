@@ -19,7 +19,6 @@
   background-color: var(--surface-container);
 }
 
-
 .value {
   font-family: monospace;
   font-size: var(--s-1);

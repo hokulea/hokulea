@@ -30,7 +30,7 @@ interface RuleSignature {
 class Rule extends Component<RuleSignature> {
   isInvalid = () => {
     return this.args.errors?.some(
-      (i) => this.args.key in i && i[this.args.key] === this.args.value
+      (i) => Object.hasOwn(i, this.args.key) && i[this.args.key] === this.args.value
     );
   };
 

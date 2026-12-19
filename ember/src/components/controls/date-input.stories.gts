@@ -30,15 +30,15 @@ function parseArgs(args: Args): Args {
   let value: string;
 
   if (args.value) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-    const isoString = new Date(args.value).toISOString();
+    const date = new Date(args.value);
+    const isoString = date.toISOString();
 
     value = isoString.slice(0, Math.max(0, isoString.indexOf('T')));
   }
 
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     disabled: parseOptionalBooleanArg(args.disabled),
     // @ts-expect-error something huh?
     value
@@ -49,6 +49,6 @@ export const Showcase: StoryObj<Args> = {
   args: {
     update: action('update')
   },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call
+
   decorators: [(story, { args }) => story({ args: parseArgs(args) })]
 };

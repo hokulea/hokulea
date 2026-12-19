@@ -30,8 +30,7 @@ StyleDictionary.registerFormat({
         })
     );
 
-    return `/* eslint-disable @typescript-eslint/naming-convention */
-import { type Token } from './';
+    return `import { type Token } from './';
 
 type Tokens = Record<string, Token>;
 
@@ -41,18 +40,18 @@ export const tokens: Tokens = ${JSON.stringify(entries, undefined, 2)}`;
 
 StyleDictionary.registerFormat({
   name: 'css/tokens',
-  format: function ({ dictionary, options = {}, file }) {
+  format: async function ({ dictionary, options, file }) {
     const selector = options.selector ?? `:root`;
     const { outputReferences } = options;
 
     return (
-      fileHeader({
+      (await fileHeader({
         file,
         formatting: {
           header: `/* stylelint-disable max-line-length */\n/**\n`
         },
         options
-      }) +
+      })) +
       `${selector} {\n` +
       formattedVariables({
         format: 'css',

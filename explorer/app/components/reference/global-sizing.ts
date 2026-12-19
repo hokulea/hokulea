@@ -1,6 +1,6 @@
+import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import { action } from '@ember/object';
 
 import { modifier } from 'ember-modifier';
 
@@ -12,7 +12,6 @@ export default class GlobalScaleDemoComponent extends Component {
   @tracked fontSize!: string;
   @tracked viewportWidth!: number;
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   setup = modifier((element: GlobalSizingElement, [update]: [() => void]) => {
     // "public" API:
 
@@ -25,7 +24,7 @@ export default class GlobalScaleDemoComponent extends Component {
 
     const mutationObserver = new globalThis.MutationObserver(update);
 
-    let elem: HTMLElement | null = element as HTMLElement;
+    let elem: HTMLElement | null = element;
 
     do {
       mutationObserver.observe(elem, {

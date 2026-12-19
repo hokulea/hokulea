@@ -24,9 +24,10 @@ export interface IconButtonSignature {
   Args: Simplify<
     Omit<PushArgs, 'push'> &
       Omit<PressedButtonArgs, 'push'> &
-      ButtonArgs & {
+      ButtonArgs &
+      IconButtonArgs & {
         push?: ToggleFn | CommandAction;
-      } & IconButtonArgs
+      }
   >;
   Blocks: {
     default: [];

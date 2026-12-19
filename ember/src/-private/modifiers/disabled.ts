@@ -12,6 +12,13 @@ export interface DisabledSignature {
   };
 }
 
+const stopEvent = (event: MouseEvent) => {
+  event.preventDefault();
+  event.stopPropagation();
+
+  return false;
+};
+
 const disabled = modifier<DisabledSignature>((element, _, { when: whenDisabled }) => {
   assert('disabled modifier requires boolean `when` argument', typeof whenDisabled === 'boolean');
 
@@ -21,13 +28,6 @@ const disabled = modifier<DisabledSignature>((element, _, { when: whenDisabled }
   element.toggleAttribute('disabled', whenDisabled);
 
   if (whenDisabled) {
-    const stopEvent = (event: MouseEvent) => {
-      event.preventDefault();
-      event.stopPropagation();
-
-      return false;
-    };
-
     element.addEventListener('click', stopEvent);
 
     return () => element.removeEventListener('click', stopEvent);

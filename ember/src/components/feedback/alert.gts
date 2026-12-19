@@ -52,9 +52,12 @@ export interface AlertSignature<E extends Element = HTMLDivElement> {
 }
 
 export class Alert<E extends Element = HTMLDivElement> extends Component<AlertSignature<E>> {
+  hasTitle = (titleBlock: boolean) => {
+    return titleBlock || this.args.title;
+  };
+
   get icon() {
     if (this.args.icon) {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
       return this.args.icon;
     }
 
@@ -82,10 +85,6 @@ export class Alert<E extends Element = HTMLDivElement> extends Component<AlertSi
       return 'alertdialog';
     }
   }
-
-  hasTitle = (titleBlock: boolean) => {
-    return titleBlock || this.args.title;
-  };
 
   <template>
     {{#let

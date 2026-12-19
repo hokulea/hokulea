@@ -9,7 +9,9 @@
     background: var(--surface-container);
   }
 
-  thead, tbody, tfoot {
+  thead,
+  tbody,
+  tfoot {
     border: 1px solid var(--shape-stroke-color);
   }
 
@@ -17,7 +19,8 @@
     text-align: left;
   }
 
-  th, td {
+  th,
+  td {
     padding: 0.5rem 0.75rem;
 
     &:first-child {

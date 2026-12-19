@@ -1,7 +1,7 @@
-import Helper from '@ember/component/helper';
 import { registerDestructor } from '@ember/destroyable';
 import { service } from '@ember/service';
 
+import Helper from '@ember/component/helper';
 import Modifier from 'ember-modifier';
 
 import type HokuleaService from '../../services/-hokulea';

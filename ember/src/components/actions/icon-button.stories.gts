@@ -33,7 +33,7 @@ export default {
 function parseArgs(args: IconButtonArgs): IconButtonArgs {
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     disabled: parseOptionalBooleanArg(args.disabled),
     icon: getIconSvg(args.icon as string)
   };

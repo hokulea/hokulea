@@ -1,6 +1,7 @@
 :root {
-    /* stylelint-disable-next-line custom-property-pattern */
-  --🔒-tablist-border: var(--shape-stroke-width) var(--control-border-style) var(--control-border-color);
+  /* stylelint-disable-next-line custom-property-pattern */
+  --🔒-tablist-border: var(--shape-stroke-width) var(--control-border-style)
+    var(--control-border-color);
   --🔒-tablist-box-shadow-horizontal: 0 1px 0 rgb(0 0 0 / 6%);
   --🔒-tablist-box-shadow-vertical: 0 1px 0 rgb(0 0 0 / 6%);
 }
@@ -17,7 +18,7 @@
 
   box-shadow: var(--🔒-tablist-box-shadow-horizontal);
 
-  &[aria-orientation="vertical"] {
+  &[aria-orientation='vertical'] {
     @apply --scroll-snap-block;
 
     flex-direction: column;
@@ -46,7 +47,7 @@
   background: 0 0;
 
   &::after {
-    content: "";
+    content: '';
 
     position: absolute;
     right: var(--spacing-primitive-1);

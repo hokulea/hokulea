@@ -13,11 +13,12 @@
   background-color: var(--control-background);
 
   /* Reset this for safari */
-  @supports (-webkit-hyphens:none) {
+  @supports (-webkit-hyphens: none) {
     height: auto;
   }
 
-  &:disabled, &[aria-disabled="true"] {
+  &:disabled,
+  &[aria-disabled='true'] {
     color: var(--control-disabled-text);
     background-color: var(--control-disabled-background);
   }

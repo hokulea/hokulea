@@ -1,10 +1,10 @@
+import '@hokulea/core/style.css';
+
 import Application from '@ember/application';
 
+import config from '@hokulea/explorer/config/environment';
 import loadInitializers from 'ember-load-initializers';
 import Resolver from 'ember-resolver';
-
-import '@hokulea/core/style.css';
-import config from '@hokulea/explorer/config/environment';
 
 export default class App extends Application {
   modulePrefix = config.modulePrefix;

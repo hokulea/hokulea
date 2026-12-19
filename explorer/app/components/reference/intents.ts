@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
+
 import { helper } from '@ember/component/helper';
 
 import { Importance, Intent } from '@hokulea/tokens';
@@ -27,6 +28,5 @@ export default class IntentsComponent extends Component {
     return colors;
   }
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   compileName = helper(([prop]: [string]) => `--intent-${this.intent}-${this.importance}-${prop}`);
 }

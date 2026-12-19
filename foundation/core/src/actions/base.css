@@ -16,7 +16,8 @@
   font-weight: 500;
   line-height: 1;
 
-  &, &:is(a, span, button) {
+  &,
+  &:is(a, span, button) {
     border-color: var(--button-base-border);
     color: var(--button-base-text);
     text-decoration: none;
@@ -38,13 +39,13 @@
     }
   }
 
-  :is(&[aria-pressed="true"], &[aria-checked="true"]) {
+  :is(&[aria-pressed='true'], &[aria-checked='true']) {
     border-color: var(--button-active-border);
     color: var(--button-active-text);
     background-color: var(--button-active-background);
   }
 
-  &[aria-disabled="true"] {
+  &[aria-disabled='true'] {
     border-color: var(--button-disabled-border);
     color: var(--button-disabled-text);
     background-color: var(--button-disabled-background);
@@ -57,7 +58,7 @@
 
   /* --- */
 
-  &[data-intent="action"][data-importance="supreme"] {
+  &[data-intent='action'][data-importance='supreme'] {
     --button-base-background: var(--intent-action-supreme-base-background, transparent);
     --button-base-border: var(--intent-action-supreme-base-border, transparent);
     --button-base-text: var(--intent-action-supreme-base-text, transparent);
@@ -72,7 +73,7 @@
     --button-disabled-text: var(--intent-action-supreme-disabled-text, transparent);
   }
 
-  &[data-intent="action"][data-importance="subtle"] {
+  &[data-intent='action'][data-importance='subtle'] {
     --button-base-background: var(--intent-action-subtle-base-background, transparent);
     --button-base-border: var(--intent-action-subtle-base-border, transparent);
     --button-base-text: var(--intent-action-subtle-base-text, transparent);
@@ -87,7 +88,7 @@
     --button-disabled-text: var(--intent-action-subtle-disabled-text, transparent);
   }
 
-  &[data-intent="action"][data-importance="muted"] {
+  &[data-intent='action'][data-importance='muted'] {
     --button-base-background: var(--intent-action-muted-base-background, transparent);
     --button-base-border: var(--intent-action-muted-base-border, transparent);
     --button-base-text: var(--intent-action-muted-base-text, transparent);
@@ -102,7 +103,7 @@
     --button-disabled-text: var(--intent-action-muted-disabled-text, transparent);
   }
 
-  &[data-intent="action"][data-importance="plain"] {
+  &[data-intent='action'][data-importance='plain'] {
     --button-base-background: var(--intent-action-plain-base-background, transparent);
     --button-base-border: var(--intent-action-plain-base-border, transparent);
     --button-base-text: var(--intent-action-plain-base-text, transparent);
@@ -119,7 +120,7 @@
 
   /* --- */
 
-  &[data-intent="alternative"][data-importance="supreme"] {
+  &[data-intent='alternative'][data-importance='supreme'] {
     --button-base-background: var(--intent-alternative-supreme-base-background, transparent);
     --button-base-border: var(--intent-alternative-supreme-base-border, transparent);
     --button-base-text: var(--intent-alternative-supreme-base-text, transparent);
@@ -129,12 +130,15 @@
     --button-active-background: var(--intent-alternative-supreme-active-background, transparent);
     --button-active-border: var(--intent-alternative-supreme-active-border, transparent);
     --button-active-text: var(--intent-alternative-supreme-active-text, transparent);
-    --button-disabled-background: var(--intent-alternative-supreme-disabled-background, transparent);
+    --button-disabled-background: var(
+      --intent-alternative-supreme-disabled-background,
+      transparent
+    );
     --button-disabled-border: var(--intent-alternative-supreme-disabled-border, transparent);
     --button-disabled-text: var(--intent-alternative-supreme-disabled-text, transparent);
   }
 
-  &[data-intent="alternative"][data-importance="subtle"] {
+  &[data-intent='alternative'][data-importance='subtle'] {
     --button-base-background: var(--intent-alternative-subtle-base-background, transparent);
     --button-base-border: var(--intent-alternative-subtle-base-border, transparent);
     --button-base-text: var(--intent-alternative-subtle-base-text, transparent);
@@ -149,7 +153,7 @@
     --button-disabled-text: var(--intent-alternative-subtle-disabled-text, transparent);
   }
 
-  &[data-intent="alternative"][data-importance="muted"] {
+  &[data-intent='alternative'][data-importance='muted'] {
     --button-base-background: var(--intent-alternative-muted-base-background, transparent);
     --button-base-border: var(--intent-alternative-muted-base-border, transparent);
     --button-base-text: var(--intent-alternative-muted-base-text, transparent);
@@ -164,7 +168,7 @@
     --button-disabled-text: var(--intent-alternative-muted-disabled-text, transparent);
   }
 
-  &[data-intent="alternative"][data-importance="plain"] {
+  &[data-intent='alternative'][data-importance='plain'] {
     --button-base-background: var(--intent-alternative-plain-base-background, transparent);
     --button-base-border: var(--intent-alternative-plain-base-border, transparent);
     --button-base-text: var(--intent-alternative-plain-base-text, transparent);
@@ -181,7 +185,7 @@
 
   /* --- */
 
-  &[data-intent="highlight"][data-importance="supreme"] {
+  &[data-intent='highlight'][data-importance='supreme'] {
     --button-base-background: var(--intent-highlight-supreme-base-background, transparent);
     --button-base-border: var(--intent-highlight-supreme-base-border, transparent);
     --button-base-text: var(--intent-highlight-supreme-base-text, transparent);
@@ -196,7 +200,7 @@
     --button-disabled-text: var(--intent-highlight-supreme-disabled-text, transparent);
   }
 
-  &[data-intent="highlight"][data-importance="subtle"] {
+  &[data-intent='highlight'][data-importance='subtle'] {
     --button-base-background: var(--intent-highlight-subtle-base-background, transparent);
     --button-base-border: var(--intent-highlight-subtle-base-border, transparent);
     --button-base-text: var(--intent-highlight-subtle-base-text, transparent);
@@ -211,7 +215,7 @@
     --button-disabled-text: var(--intent-highlight-subtle-disabled-text, transparent);
   }
 
-  &[data-intent="highlight"][data-importance="muted"] {
+  &[data-intent='highlight'][data-importance='muted'] {
     --button-base-background: var(--intent-highlight-muted-base-background, transparent);
     --button-base-border: var(--intent-highlight-muted-base-border, transparent);
     --button-base-text: var(--intent-highlight-muted-base-text, transparent);
@@ -226,7 +230,7 @@
     --button-disabled-text: var(--intent-highlight-muted-disabled-text, transparent);
   }
 
-  &[data-intent="highlight"][data-importance="plain"] {
+  &[data-intent='highlight'][data-importance='plain'] {
     --button-base-background: var(--intent-highlight-plain-base-background, transparent);
     --button-base-border: var(--intent-highlight-plain-base-border, transparent);
     --button-base-text: var(--intent-highlight-plain-base-text, transparent);
@@ -243,7 +247,7 @@
 
   /* --- */
 
-  &[data-intent="danger"][data-importance="supreme"] {
+  &[data-intent='danger'][data-importance='supreme'] {
     --button-base-background: var(--intent-danger-supreme-base-background, transparent);
     --button-base-border: var(--intent-danger-supreme-base-border, transparent);
     --button-base-text: var(--intent-danger-supreme-base-text, transparent);
@@ -258,7 +262,7 @@
     --button-disabled-text: var(--intent-danger-supreme-disabled-text, transparent);
   }
 
-  &[data-intent="danger"][data-importance="subtle"] {
+  &[data-intent='danger'][data-importance='subtle'] {
     --button-base-background: var(--intent-danger-subtle-base-background, transparent);
     --button-base-border: var(--intent-danger-subtle-base-border, transparent);
     --button-base-text: var(--intent-danger-subtle-base-text, transparent);
@@ -273,7 +277,7 @@
     --button-disabled-text: var(--intent-danger-subtle-disabled-text, transparent);
   }
 
-  &[data-intent="danger"][data-importance="muted"] {
+  &[data-intent='danger'][data-importance='muted'] {
     --button-base-background: var(--intent-danger-muted-base-background, transparent);
     --button-base-border: var(--intent-danger-muted-base-border, transparent);
     --button-base-text: var(--intent-danger-muted-base-text, transparent);
@@ -288,7 +292,7 @@
     --button-disabled-text: var(--intent-danger-muted-disabled-text, transparent);
   }
 
-  &[data-intent="danger"][data-importance="plain"] {
+  &[data-intent='danger'][data-importance='plain'] {
     --button-base-background: var(--intent-danger-plain-base-background, transparent);
     --button-base-border: var(--intent-danger-plain-base-border, transparent);
     --button-base-text: var(--intent-danger-plain-base-text, transparent);

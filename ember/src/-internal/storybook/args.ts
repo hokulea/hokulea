@@ -1,7 +1,11 @@
 export function parseOptionalBooleanArg(arg?: boolean | string): boolean {
-  return typeof arg === 'boolean'
-    ? arg
-    : typeof arg === 'string'
-      ? (JSON.parse(arg) as boolean)
-      : false;
+  if (typeof arg === 'boolean') {
+    return arg;
+  }
+
+  if (typeof arg === 'string') {
+    return JSON.parse(arg) as boolean;
+  }
+
+  return false;
 }

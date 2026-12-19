@@ -15,33 +15,33 @@ layers resolves in errors, for various reasons:
 To address this, the mixins are loaded at the top, so they can be used later on.
 */
 
-@import "./foundation/shapes.css";
-@import "./layouts/-mixins.css";
-@import "./controls/mixins/scroll-snap.css";
-@import "./controls/mixins/tabs.css";
-@import "./controls/mixins/control.css";
-@import "./controls/mixins/focus.css";
-@import "./controls/mixins/menu.css";
+@import './foundation/shapes.css';
+@import './layouts/-mixins.css';
+@import './controls/mixins/scroll-snap.css';
+@import './controls/mixins/tabs.css';
+@import './controls/mixins/control.css';
+@import './controls/mixins/focus.css';
+@import './controls/mixins/menu.css';
 
 /* Foundation */
-@import "./foundation/reset.css" layer(reset);
-@import "./foundation/tokens.css" layer(foundation);
-@import "./foundation/base.css" layer(foundation);
-@import "./foundation/typography.css" layer(foundation);
-@import "./foundation/navigation.css" layer(foundation);
+@import './foundation/reset.css' layer(reset);
+@import './foundation/tokens.css' layer(foundation);
+@import './foundation/base.css' layer(foundation);
+@import './foundation/typography.css' layer(foundation);
+@import './foundation/navigation.css' layer(foundation);
 
 /* Layout */
-@import "./layouts/elements.css" layer(foundation);
-@import "./layouts/flow.css" layer(layout);
-@import "./layouts/page.css" layer(layout);
+@import './layouts/elements.css' layer(foundation);
+@import './layouts/flow.css' layer(layout);
+@import './layouts/page.css' layer(layout);
 
 /* Components */
-@import "./navigation.css" layer(components);
-@import "./content.css" layer(components);
-@import "./graphics.css" layer(components);
-@import "./controls.css" layer(components);
-@import "./actions.css" layer(components);
-@import "./forms.css" layer(components);
-@import "./windows.css" layer(components);
-@import "./data.css" layer(components);
-@import "./feedback.css" layer(components);
+@import './navigation.css' layer(components);
+@import './content.css' layer(components);
+@import './graphics.css' layer(components);
+@import './controls.css' layer(components);
+@import './actions.css' layer(components);
+@import './forms.css' layer(components);
+@import './windows.css' layer(components);
+@import './data.css' layer(components);
+@import './feedback.css' layer(components);

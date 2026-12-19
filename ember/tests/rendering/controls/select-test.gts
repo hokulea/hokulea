@@ -167,9 +167,9 @@ module('Rendering | Controls | <Select>', function (hooks) {
 
       const input = new SelectPageObject();
 
-      await select(input, `${items[1]?.id}`);
+      await select(input, String(items[1]?.id));
 
-      assert.ok(handleUpdate.calledWith(`${items[1]?.id}`));
+      assert.ok(handleUpdate.calledWith(String(items[1]?.id)));
     });
   });
 
@@ -474,8 +474,10 @@ module('Rendering | Controls | <Select>', function (hooks) {
 
         await triggerKeyEvent(apple, 'keydown', 'ArrowDown');
 
+        const activeElement = document.activeElement;
+
         assert.strictEqual(
-          document.activeElement?.getAttribute('value'),
+          activeElement?.getAttribute('value'),
           'Pear',
           'ArrowDown moves to the next option'
         );

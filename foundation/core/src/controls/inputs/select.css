@@ -35,7 +35,6 @@
   min-inline-size: anchor-size(self-inline);
   max-block-size: min(18lh, 70vb);
   margin: 0;
-
 }
 
 @mixin --select-popover-opened {
@@ -199,10 +198,11 @@
   }
 
   /* Option */
-  :is(option:not(selectedcontent option), customizable-select-polyfill-option:not([data-polyfill-clone])) {
+  :is(
+    option:not(selectedcontent option),
+    customizable-select-polyfill-option:not([data-polyfill-clone])
+  ) {
     @apply --select-option;
-
-
   }
 
   /* Option checkmark */
@@ -223,7 +223,10 @@
   /* multiple mode */
   &[multiple] {
     /* the ghost before carries the line-height. Only visible when no option is selected */
-    &:not(:has(customizable-select-polyfill-option.checked), :has(selectedcontent option:checked))::before {
+    &:not(
+        :has(customizable-select-polyfill-option.checked),
+        :has(selectedcontent option:checked)
+      )::before {
       content: '\200B';
     }
 

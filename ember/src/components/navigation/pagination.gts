@@ -60,6 +60,38 @@ export interface PaginationSignature {
 export class Pagination extends Component<PaginationSignature> {
   @tracked total = 0;
 
+  changePage = (page?: number) => {
+    if (page) {
+      this.args.change?.({
+        page: this.pages ? Math.min(page, this.pages) : page,
+        pageSize: this.args.pageSize
+      });
+    }
+  };
+
+  changePageSize = (pageSize: string) => {
+    this.args.change?.({
+      page: this.page,
+      pageSize: Number.parseInt(pageSize)
+    });
+  };
+
+  prev = () => {
+    if (this.page > 1) {
+      this.changePage(this.page - 1);
+    }
+  };
+
+  next = () => {
+    if (this.pages) {
+      if (this.page < this.pages) {
+        this.changePage(this.page + 1);
+      }
+    } else {
+      this.changePage(this.page + 1);
+    }
+  };
+
   get minItems() {
     return (this.page - 1) * this.args.pageSize + 1;
   }
@@ -109,9 +141,9 @@ export class Pagination extends Component<PaginationSignature> {
   }
 
   get pageSizeOptions() {
-    return (this.args.pageSizes ?? []).map((i) =>
-      typeof i === 'object' ? i : { value: i, label: i }
-    );
+    return (this.args.pageSizes ?? []).map((i) => {
+      return typeof i === 'object' ? i : { value: i, label: i };
+    });
   }
 
   get backwardLabel() {
@@ -121,38 +153,6 @@ export class Pagination extends Component<PaginationSignature> {
   get forwardLabel() {
     return this.args.forwardLabel ?? LABELS.forward;
   }
-
-  changePage = (page?: number) => {
-    if (page) {
-      this.args.change?.({
-        page: this.pages ? Math.min(page, this.pages) : page,
-        pageSize: this.args.pageSize
-      });
-    }
-  };
-
-  changePageSize = (pageSize: string) => {
-    this.args.change?.({
-      page: this.page,
-      pageSize: Number.parseInt(pageSize)
-    });
-  };
-
-  prev = () => {
-    if (this.page > 1) {
-      this.changePage(this.page - 1);
-    }
-  };
-
-  next = () => {
-    if (this.pages) {
-      if (this.page < this.pages) {
-        this.changePage(this.page + 1);
-      }
-    } else {
-      this.changePage(this.page + 1);
-    }
-  };
 
   <template>
     <div class="pagination" data-test-pagination>

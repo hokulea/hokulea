@@ -10,9 +10,9 @@ import type { TOC } from '@ember/component/template-only';
 import type { Orientation } from 'ember-aria-voyager';
 
 function applyProgressStyle(range: HTMLInputElement, value?: number) {
-  const min = Number.parseFloat(range.min) || 0;
-  const max = Number.parseFloat(range.max) || 100;
-  const currentVal = value ?? Number.parseFloat(range.value);
+  const min = Number(range.min) || 0;
+  const max = Number(range.max) || 100;
+  const currentVal = value ?? Number(range.value);
   const progress = ((currentVal - min) / (max - min)) * 100;
 
   range.style.setProperty('--_hokulea-slider-progress', `${progress}%`);

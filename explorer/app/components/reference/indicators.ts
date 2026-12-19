@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
+
 import { helper } from '@ember/component/helper';
 
 import { Importance, Indicator } from '@hokulea/tokens';
@@ -25,6 +26,5 @@ export default class IndicatorsComponent extends Component {
     return colors;
   }
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   compileName = helper(([prop]: [string]) => `--indicator-${this.indicator}-${prop}`);
 }

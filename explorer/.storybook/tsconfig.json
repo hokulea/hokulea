@@ -1,3 +1,7 @@
 {
-  "extends": "../../configs/typescript/tsconfig.json"
+  "extends": "../../configs/typescript/tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./**/*", "../types/**/*"]
 }

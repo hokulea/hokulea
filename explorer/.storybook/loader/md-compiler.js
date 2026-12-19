@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const MarkdownItCompiler = require('markdown-it-compiler');
 
 let compiler;

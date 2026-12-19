@@ -11,7 +11,7 @@
     padding-block-start: var(--spacing-container0);
 
     h1 {
-      &:has( + p) {
+      &:has(+ p) {
         padding-block-end: var(--spacing-container-4);
       }
     }
@@ -56,7 +56,7 @@
     text-align: center;
   }
 
-  & > :is(header, [part="content"]) {
+  & > :is(header, [part='content']) {
     /* center */
   }
 }
@@ -87,18 +87,18 @@
       box-shadow: none;
 
       a {
-        &[aria-current="page"] {
+        &[aria-current='page'] {
           @apply --tab-selected;
         }
       }
     }
   }
 
-  > [part="content"] > section {
+  > [part='content'] > section {
     display: grid;
     grid-template-columns: subgrid;
 
-    > :is([part="content"], header) {
+    > :is([part='content'], header) {
       grid-template-columns: subgrid;
     }
   }

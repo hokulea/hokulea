@@ -30,11 +30,11 @@ export class NavItemPageObject extends MenuItemPageObject implements MenuItem {
   }
 
   get expanded() {
-    return Boolean(
-      this.isPopupNavItem()
-        ? (this.element?.parentElement as HTMLElement).matches('[open]')
-        : super.expanded
-    );
+    if (!this.isPopupNavItem()) {
+      return super.expanded;
+    }
+
+    return this.element?.parentElement?.matches('[open]') ?? false;
   }
 
   get $menu(): Menu | undefined {

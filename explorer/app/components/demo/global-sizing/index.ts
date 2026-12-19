@@ -1,6 +1,6 @@
+import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import { action } from '@ember/object';
 
 import { modifier } from 'ember-modifier';
 
@@ -37,7 +37,6 @@ export default class GlobalScaleDemoComponent extends Component {
     this.update();
   }
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   link = modifier((elem: GlobalSizingElement) => {
     this.sizingElement = elem;
   });

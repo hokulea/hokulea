@@ -1,4 +1,3 @@
-
 :global(.wm-horizontal-tb) {
   writing-mode: horizontal-tb;
 }
@@ -10,4 +9,3 @@
 :global(.wm-vertical-lr) {
   writing-mode: vertical-lr;
 }
-

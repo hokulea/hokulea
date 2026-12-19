@@ -575,8 +575,8 @@ importers:
         specifier: ^10.0.8
         version: 10.6.11(eslint@10.17.0(jiti@2.5.1))(typescript@5.9.3)
       loader-utils:
-        specifier: 2.0.4
-        version: 2.0.4
+        specifier: 3.3.1
+        version: 3.3.1
       loader.js:
         specifier: 4.7.0
         version: 4.7.0

@@ -1,11 +1,11 @@
-import { click, select, triggerKeyEvent } from '@ember/test-helpers';
+import { click, select, settled, triggerKeyEvent } from '@ember/test-helpers';
 
 import { PageObject, selector as sel } from 'fractal-page-object';
 
 import type { Target } from '@ember/test-helpers';
 import type { ElementLike } from 'fractal-page-object';
 
-const ROW_SELECTOR = [
+const OPTION_SELECTOR = [
   'option:not(selectedcontent option)',
   'customizable-select-polyfill-option:not([data-polyfill-clone])'
 ].join(', ');
@@ -13,6 +13,11 @@ const ROW_SELECTOR = [
 const SELECTED_VALUE_SELECTOR = [
   'selectedcontent > option:checked',
   'customizable-select-polyfill-option[data-polyfill-clone].checked'
+].join(', ');
+
+const SELECTED_CONTENT_SELECTOR = [
+  'selectedcontent',
+  'customizable-select-polyfill-selectedcontent'
 ].join(', ');
 
 export class SelectPageObject extends PageObject<HTMLSelectElement> {
@@ -30,20 +35,34 @@ export class SelectPageObject extends PageObject<HTMLSelectElement> {
     return this.element as HTMLSelectElement;
   }
 
-  $option = sel<HTMLOptionElement>('option');
+  get opened() {
+    const control = this.control;
+
+    return this.usesPolyfill ? control.classList.contains('open') : control.matches(':open');
+  }
 
   /**
-   * Option rows in the open picker, in both the native customizable mode and
-   * the polyfill fallback mode.
+   * The options in the open picker, native or polyfill alike.
    */
-  $row = sel<HTMLOptionElement | HTMLElement>(ROW_SELECTOR);
+  $option = sel<HTMLOptionElement | HTMLElement>(OPTION_SELECTOR);
+
+  /**
+   * The selected-options mirror inside the closed control's button.
+   */
+  $selectedContent = sel<HTMLElement>(SELECTED_CONTENT_SELECTOR);
+
+  /**
+   * The author button of the closed control (exists in both flavors: native
+   * multiple renders it per the customizable select markup).
+   */
+  $button = sel<HTMLElement>('button');
 
   /**
    * The rendered selected values in the closed control.
    */
   $selectedValue = sel<HTMLOptionElement | HTMLElement>(SELECTED_VALUE_SELECTOR);
 
-  get isPolyfilled() {
+  get usesPolyfill() {
     return this.element?.tagName === 'CUSTOMIZABLE-SELECT-POLYFILL';
   }
 
@@ -67,66 +86,57 @@ export class SelectPageObject extends PageObject<HTMLSelectElement> {
     await click(this.element as Target);
   }
 
-  /**
-   * Clicks the picker row with the given value, toggling it in multiple mode.
-   */
-  async toggle(value: string) {
-    const control = this.element;
+  async close() {
+    const control = this.control as unknown as { hidePicker: () => void };
 
-    if (!control) {
-      throw new Error('Select control is not rendered');
-    }
+    control.hidePicker();
 
-    const rows = [...control.querySelectorAll<HTMLElement>(ROW_SELECTOR)];
-
-    const row =
-      rows.find((candidate) => candidate.getAttribute('value') === value) ??
-      rows.find((candidate) => candidate.textContent.trim() === value);
-
-    if (!row) {
-      throw new Error(`No select option row found for value: ${value}`);
-    }
-
-    await click(row);
+    await settled();
   }
 
   /**
-   * Toggles a picker row with keyboard only: focus it and press Enter.
+   * Clicks the picker option with the given value, toggling it in multiple
+   * mode.
+   */
+  async toggle(value: string) {
+    const options = [...this.control.querySelectorAll<HTMLElement>(OPTION_SELECTOR)];
+
+    const option =
+      options.find((candidate) => candidate.getAttribute('value') === value) ??
+      options.find((candidate) => candidate.textContent.trim() === value);
+
+    if (!option) {
+      throw new Error(`No picker option found for value: ${value}`);
+    }
+
+    await click(option);
+  }
+
+  /**
+   * Toggles a picker option with keyboard only: focus it and press Enter.
    */
   async toggleWithKeyboard(value: string) {
-    const control = this.element;
+    const options = [...this.control.querySelectorAll<HTMLElement>(OPTION_SELECTOR)];
 
-    if (!control) {
-      throw new Error('Select control is not rendered');
+    const option = options.find((candidate) => candidate.getAttribute('value') === value);
+
+    if (!option) {
+      throw new Error(`No picker option found for value: ${value}`);
     }
 
-    const rows = [...control.querySelectorAll<HTMLElement>(ROW_SELECTOR)];
+    option.focus();
 
-    const row = rows.find((candidate) => candidate.getAttribute('value') === value);
-
-    if (!row) {
-      throw new Error(`No select option row found for value: ${value}`);
-    }
-
-    row.focus();
-
-    await triggerKeyEvent(row, 'keydown', 'Enter');
+    await triggerKeyEvent(option, 'keydown', 'Enter');
   }
 
   /**
    * Clicks the × of the selected value with the given value. The × is a
    * pointer-only span (see the component docs for the keyboard paths); in the
-   * native customizable flavor removal happens by un-ticking the row in the
-   * picker.
+   * native customizable flavor removal happens by un-ticking the option in
+   * the picker.
    */
   async removeSelectedValue(value: string) {
-    const control = this.element;
-
-    if (!control) {
-      throw new Error('Select control is not rendered');
-    }
-
-    const selectedValues = [...control.querySelectorAll<HTMLElement>(SELECTED_VALUE_SELECTOR)];
+    const selectedValues = [...this.control.querySelectorAll<HTMLElement>(SELECTED_VALUE_SELECTOR)];
 
     const selectedValue = selectedValues.find(
       (candidate) => candidate.getAttribute('value') === value

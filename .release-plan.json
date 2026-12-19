@@ -1,14 +1,14 @@
 {
   "solution": {
     "@hokulea/ember": {
-      "impact": "patch",
-      "oldVersion": "0.18.1",
-      "newVersion": "0.18.2",
+      "impact": "minor",
+      "oldVersion": "0.18.2",
+      "newVersion": "0.19.0",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
         },
         {
           "impact": "patch",
@@ -17,29 +17,57 @@
         {
           "impact": "patch",
           "reason": "Appears in changelog section :house: Internal"
+        },
+        {
+          "impact": "patch",
+          "reason": "Has dependency `workspace:*` on @hokulea/tokens"
         }
       ],
       "pkgJSONPath": "./ember/package.json"
     },
     "@hokulea/core": {
-      "impact": "patch",
-      "oldVersion": "0.14.0",
-      "newVersion": "0.14.1",
+      "impact": "minor",
+      "oldVersion": "0.14.1",
+      "newVersion": "0.15.0",
       "tagName": "latest",
       "constraints": [
         {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
           "impact": "patch",
-          "reason": "Appears in changelog section :bug: Bug Fix"
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./foundation/core/package.json"
     },
     "@hokulea/tokens": {
-      "oldVersion": "0.3.0"
+      "impact": "patch",
+      "oldVersion": "0.3.0",
+      "newVersion": "0.3.1",
+      "tagName": "latest",
+      "constraints": [
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
+        }
+      ],
+      "pkgJSONPath": "./foundation/tokens/package.json"
     },
     "@hokulea/theme-moana": {
-      "oldVersion": "0.4.0"
+      "impact": "patch",
+      "oldVersion": "0.4.0",
+      "newVersion": "0.4.1",
+      "tagName": "latest",
+      "constraints": [
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
+        }
+      ],
+      "pkgJSONPath": "./themes/moana/package.json"
     }
   },
-  "description": "## Release (2026-12-11)\n\n* @hokulea/ember 0.18.2 (patch)\n* @hokulea/core 0.14.1 (patch)\n\n#### :bug: Bug Fix\n* `@hokulea/ember`, `@hokulea/core`\n  * [#658](https://github.com/hokulea/hokulea/pull/658) fix `<AppHeader>` menu from unwanted relocation ([@gossi](https://github.com/gossi))\n\n#### :house: Internal\n* `@hokulea/ember`\n  * [#634](https://github.com/hokulea/hokulea/pull/634) Remove test-app ([@gossi](https://github.com/gossi))\n\n#### Committers: 1\n- Thomas Gossmann ([@gossi](https://github.com/gossi))\n"
+  "description": "## Release (2026-12-19)\n\n* @hokulea/ember 0.19.0 (minor)\n* @hokulea/core 0.15.0 (minor)\n* @hokulea/tokens 0.3.1 (patch)\n* @hokulea/theme-moana 0.4.1 (patch)\n\n#### :rocket: Enhancement\n* `@hokulea/ember`, `@hokulea/core`\n  * [#657](https://github.com/hokulea/hokulea/pull/657) Support `multiple` `<Select>` with customizable CSS select  ([@gossi](https://github.com/gossi))\n\n#### :house: Internal\n* `@hokulea/ember`, `@hokulea/core`, `@hokulea/tokens`, `@hokulea/theme-moana`\n  * [#660](https://github.com/hokulea/hokulea/pull/660) Switch to oxc ([@gossi](https://github.com/gossi))\n\n#### Committers: 1\n- Thomas Gossmann ([@gossi](https://github.com/gossi))\n"
 }

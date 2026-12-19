@@ -1,5 +1,23 @@
 # Changelog
 
+## Release (2026-12-19)
+
+* @hokulea/ember 0.19.0 (minor)
+* @hokulea/core 0.15.0 (minor)
+* @hokulea/tokens 0.3.1 (patch)
+* @hokulea/theme-moana 0.4.1 (patch)
+
+#### :rocket: Enhancement
+* `@hokulea/ember`, `@hokulea/core`
+  * [#657](https://github.com/hokulea/hokulea/pull/657) Support `multiple` `<Select>` with customizable CSS select  ([@gossi](https://github.com/gossi))
+
+#### :house: Internal
+* `@hokulea/ember`, `@hokulea/core`, `@hokulea/tokens`, `@hokulea/theme-moana`
+  * [#660](https://github.com/hokulea/hokulea/pull/660) Switch to oxc ([@gossi](https://github.com/gossi))
+
+#### Committers: 1
+- Thomas Gossmann ([@gossi](https://github.com/gossi))
+
 ## Release (2026-12-11)
 
 * @hokulea/ember 0.18.2 (patch)

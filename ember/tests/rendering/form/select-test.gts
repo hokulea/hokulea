@@ -32,7 +32,7 @@ module('Rendering | Form | <Form.Select>', function (hooks) {
     assert.strictEqual(form.$fields.length, 1);
 
     const field = form.$fields[0] as unknown as FieldPageObject;
-    const input = field.$control;
+    const input = field.$control as SelectPageObject;
 
     assert.dom(input.control).exists();
     assert.dom(input.control).isNotDisabled();
@@ -187,6 +187,45 @@ module('Rendering | Form | <Form.Select>', function (hooks) {
       const input = (form.$fields[0] as unknown as FieldPageObject).$control as SelectPageObject;
 
       assert.dom(input.$option.elements[1]).hasProperty('selected', true);
+    });
+  });
+
+  module('Multiple', function () {
+    test('submits as a multi-value form entry', async function (assert) {
+      const multiData = { fruits: [] as string[] };
+
+      await render(
+        <template>
+          <Form @data={{multiData}} as |f|>
+            <f.Select @label="Obstkorb" @name="fruits" @multiple={{true}} as |s|>
+              {{#each (array "Banana" "Apple" "Pear") as |item|}}
+                <s.Option @value={{item}} />
+              {{/each}}
+            </f.Select>
+          </Form>
+        </template>
+      );
+
+      const form = new FormPageObject();
+      const field = form.$fields[0] as unknown as FieldPageObject;
+      const input = field.$control as SelectPageObject;
+
+      await input.toggle('Apple');
+      await input.toggle('Pear');
+
+      const control = input.control;
+      const formElement = form.element as HTMLFormElement;
+
+      assert.ok([...formElement.elements].includes(control), 'form.elements contains the control');
+      assert.dom(control).hasAttribute('name', 'fruits');
+      assert.dom(control).hasAttribute('multiple');
+      assert.deepEqual(
+        (control as unknown as { value: string[] }).value,
+        ['Apple', 'Pear'],
+        'control value reflects selection'
+      );
+
+      assert.deepEqual(new FormData(formElement).getAll('fruits'), ['Apple', 'Pear']);
     });
   });
 });

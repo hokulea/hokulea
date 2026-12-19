@@ -1,5 +1,5 @@
 .box {
-  composes: box from "./props";
+  composes: box from './props';
   flex-direction: row;
   gap: var(--s-1);
   align-items: center;
@@ -15,10 +15,10 @@
 }
 
 .value {
-  composes: value from "./props";
+  composes: value from './props';
   margin-inline-start: auto;
 }
 
 .description {
-  composes: description from "./props";
+  composes: description from './props';
 }

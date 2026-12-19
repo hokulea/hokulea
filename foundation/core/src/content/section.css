@@ -4,7 +4,7 @@
     margin-block-start: var(--spacing-container0);
   }
 
-  [part="title"] {
+  [part='title'] {
     margin: 0;
     font-weight: 500;
     color: var(--typography-main);

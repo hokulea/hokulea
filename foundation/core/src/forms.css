@@ -12,7 +12,8 @@
     Cera Round Pro is obv difficult for browsers to render
     Chrome only: can display font-weight: 500 as expected
   */
-  @supports (not (-webkit-hyphens:none)) and (not (-moz-appearance:none)) and (list-style-type:"*") {
+  @supports (not (-webkit-hyphens: none)) and (not (-moz-appearance: none)) and
+    (list-style-type: '*') {
     font-weight: 500;
   }
 }
@@ -88,7 +89,7 @@ fieldset.form-field {
 .form-rules {
   display: flex;
   flex-direction: column;
-  gap: .125em;
+  gap: 0.125em;
   align-items: flex-start;
 
   p {

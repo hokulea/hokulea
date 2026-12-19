@@ -1,8 +1,8 @@
+import '@hokulea/core/style.css';
+
 import { themes } from 'storybook/theming';
 
 import App from '#app/app';
-
-import '@hokulea/core/style.css';
 
 import type { Preview } from 'ember-storybook';
 

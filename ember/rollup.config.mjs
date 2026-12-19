@@ -1,6 +1,6 @@
-import { Addon } from '@embroider/addon-dev/rollup';
 import { resolve } from 'node:path';
 
+import { Addon } from '@embroider/addon-dev/rollup';
 import { babel } from '@rollup/plugin-babel';
 import { defineConfig } from 'rollup';
 

@@ -69,6 +69,19 @@ export class Select extends Component<SelectSignature> {
     return String(option) === String(this.args.value);
   };
 
+  select = (event: Event) => {
+    const target = event.target as CustomizableSelectPolyfill & HTMLSelectElement;
+    const values = Array.of(...target.selectedOptions).map((option) => option.value);
+
+    const value = this.args.multiple
+      ? (values as Value[])
+      : values.length === 1
+        ? (values[0] as Value)
+        : (values as Value[]);
+
+    this.args.update?.(value);
+  };
+
   get renderMode() {
     return detectSelectMode(!!this.args.multiple);
   }
@@ -81,7 +94,7 @@ export class Select extends Component<SelectSignature> {
     return this.renderMode === 'polyfill';
   }
 
-  // the multiple dropdown mode is addressed by size=1 (whatwg/html#12069)
+  // the multiple dropdown mode is addressed by size=1 (whatwg/HTML#12069)
   get dropdownSize() {
     return this.args.multiple && this.usesNative ? 1 : undefined;
   }
@@ -89,24 +102,6 @@ export class Select extends Component<SelectSignature> {
   get rendersButton() {
     return this.usesPolyfill || !!this.args.multiple;
   }
-
-  select = (event: Event) => {
-    const values = this.usesPolyfill
-      ? Array.of(...(event.target as CustomizableSelectPolyfill).selectedOptions).map(
-          (option) => option.value
-        )
-      : Array.of(...(event.target as HTMLSelectElement).selectedOptions).map(
-          (option) => option.value
-        );
-
-    const value = this.args.multiple
-      ? (values as Value[])
-      : values.length === 1
-        ? (values[0] as Value)
-        : (values as Value[]);
-
-    this.args.update?.(value);
-  };
 
   get spacing() {
     return this.args.spacing ?? 1;

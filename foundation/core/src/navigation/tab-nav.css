@@ -4,7 +4,7 @@
   & > :is(a, span) {
     @apply --tab;
 
-    &[aria-current="page"] {
+    &[aria-current='page'] {
       @apply --tab-selected;
     }
 

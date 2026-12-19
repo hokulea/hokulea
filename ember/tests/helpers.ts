@@ -1,11 +1,10 @@
-import { skip, test } from 'qunit';
+import type { Resolver } from '@ember/owner';
 import {
   setupApplicationTest as upstreamSetupApplicationTest,
   setupRenderingTest as upstreamSetupRenderingTest,
   setupTest as upstreamSetupTest
 } from 'ember-qunit';
-
-import type { Resolver } from '@ember/owner';
+import { skip, test } from 'qunit';
 
 // @ts-expect-error this __CI__ is set by vite at build time
 export const testButNotOnCI = __CI__ ? skip : test;

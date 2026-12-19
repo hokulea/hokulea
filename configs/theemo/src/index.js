@@ -68,7 +68,7 @@ function normalizeNumericValue(value) {
   }
 
   if (typeof value === 'number') {
-    return Number.parseFloat(Number.parseFloat(value).toFixed(2));
+    return Number(value.toFixed(2));
   }
 
   return value;

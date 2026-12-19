@@ -94,16 +94,22 @@ export default {
 /* Use signature args directly, once */
 type ButtonArgs = Partial<ButtonSignature['Args']>;
 
+function parseDisabledArg(value?: boolean | string): boolean | undefined {
+  if (typeof value === 'boolean') {
+    return value;
+  }
+
+  if (typeof value === 'string') {
+    return JSON.parse(value) as boolean;
+  }
+
+  return undefined;
+}
+
 function parseArgs(args: ButtonArgs): ButtonArgs {
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    disabled:
-      typeof args.disabled === 'boolean'
-        ? args.disabled
-        : typeof args.disabled === 'string'
-          ? JSON.parse(args.disabled)
-          : undefined,
+    disabled: parseDisabledArg(args.disabled),
     push: action('button pushed')
   };
 }

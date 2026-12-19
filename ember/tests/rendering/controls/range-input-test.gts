@@ -78,6 +78,7 @@ module('Rendering | Controls | <RangeInput>', function (hooks) {
   });
 
   test('@value updates progress style', async function (assert) {
+    // eslint-disable-next-line unicorn/no-unreadable-new-expression
     const context = new (class {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error

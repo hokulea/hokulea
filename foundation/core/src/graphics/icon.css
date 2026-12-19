@@ -14,7 +14,7 @@ The `svg` element inside then receives the sizing for the _actual_ icon itself.
 */
 
 .icon {
-  transform: translateY(.1cap);
+  transform: translateY(0.1cap);
   display: inline-flex;
   aspect-ratio: 1;
   height: 1.2cap;

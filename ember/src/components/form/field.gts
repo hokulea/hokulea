@@ -158,16 +158,8 @@ export class Field<
   NAME extends string = FieldNames<DATA> | (string & {}),
   VALUE = NAME extends keyof DATA ? DATA[NAME] : AttrValue
 > extends Component<FieldSignature<DATA, NAME, VALUE>> {
-  @tracked rulesUsed = false;
   #field?: FieldAPI<DATA, NAME, VALUE>;
-
-  get validateOn() {
-    return this.rulesUsed ? 'input' : this.args.validateOn;
-  }
-
-  get revalidateOn() {
-    return this.rulesUsed ? 'input' : this.args.revalidateOn;
-  }
+  @tracked rulesUsed = false;
 
   createOrUpdateField = (config: FieldConfig<DATA, NAME, VALUE>): FieldAPI<DATA, NAME, VALUE> => {
     const filteredConfig = Object.fromEntries(
@@ -193,6 +185,14 @@ export class Field<
       }
     });
   };
+
+  get validateOn() {
+    return this.rulesUsed ? 'input' : this.args.validateOn;
+  }
+
+  get revalidateOn() {
+    return this.rulesUsed ? 'input' : this.args.revalidateOn;
+  }
 
   get showErrors() {
     return !this.rulesUsed && this.args.showErrors !== false;

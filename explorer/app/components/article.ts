@@ -23,7 +23,6 @@ export default class PageComponent extends Component<PageSignature> {
     return items.length > 1 ? items : [];
   }
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   replaceLinks = modifier((element: HTMLDivElement) => {
     for (const link of element.querySelectorAll('a')) {
       if (link.hash) {

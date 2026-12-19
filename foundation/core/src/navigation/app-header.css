@@ -22,13 +22,15 @@
       min-width: 0;
     }
 
-    [part="brand"] {
+    [part='brand'] {
       align-items: center;
       padding-block: var(--spacing-container0);
       font-size: var(--s0);
       font-weight: bold;
 
-      &, a&:link, a&:visited {
+      &,
+      a&:link,
+      a&:visited {
         color: var(--navigation-links-base);
       }
 
@@ -41,23 +43,23 @@
       }
     }
 
-    &[data-sensing] > :is(nav, [part="aux"]) {
+    &[data-sensing] > :is(nav, [part='aux']) {
       visibility: hidden;
     }
 
     & > nav {
       flex-grow: 1;
 
-      &[data-position="center"] {
+      &[data-position='center'] {
         justify-content: center;
       }
 
-      &[data-position="end"] {
+      &[data-position='end'] {
         justify-content: end;
       }
     }
 
-    :is(a,button):not([role]) {
+    :is(a, button):not([role]) {
       display: inline-flex;
       gap: var(--spacing-primitive-4);
 
@@ -66,7 +68,8 @@
 
       background: transparent;
 
-      &:hover, &[aria-current="page"] {
+      &:hover,
+      &[aria-current='page'] {
         color: var(--navigation-links-base);
       }
 
@@ -79,7 +82,7 @@
         }
       }
 
-      &[aria-haspopup="menu"]::after {
+      &[aria-haspopup='menu']::after {
         --chevron-down: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg>');
 
         content: '';
@@ -96,7 +99,7 @@
       }
     }
 
-    & > :is(nav, [part="menu"], [part="aux"]) > [part="item"] {
+    & > :is(nav, [part='menu'], [part='aux']) > [part='item'] {
       flex-shrink: 0;
 
       min-width: 0;
@@ -112,13 +115,13 @@
       } */
     }
 
-    & > :is([part="aux"],[part="menu"]) {
+    & > :is([part='aux'], [part='menu']) {
       margin-inline-start: auto;
     }
 
     /* Popover menu */
 
-    & > [part="menu"] > [popover] {
+    & > [part='menu'] > [popover] {
       pointer-events: none;
 
       position: fixed;
@@ -153,7 +156,10 @@
         overflow: auto;
         overscroll-behavior: contain;
         display: grid;
-        grid-template-columns: minmax(var(--spacing-container0),1fr) minmax(200px, 66vw) minmax(var(--spacing-container0),1fr);
+        grid-template-columns: minmax(var(--spacing-container0), 1fr) minmax(200px, 66vw) minmax(
+            var(--spacing-container0),
+            1fr
+          );
         flex-grow: 1;
 
         min-height: 0;
@@ -173,7 +179,7 @@
         padding-inline: var(--spacing-container0);
       }
 
-      [part="item"] {
+      [part='item'] {
         display: list-item;
         padding-block: var(--spacing-container-4);
         text-align: start;
@@ -191,14 +197,14 @@
         }
       }
 
-      [part="aux"] {
+      [part='aux'] {
         margin-block-start: auto;
         padding: var(--spacing-container0);
 
-        :is(a,button) {
+        :is(a, button) {
           display: inline-flex;
 
-          &[aria-haspopup="menu"]::after {
+          &[aria-haspopup='menu']::after {
             --chevron-up: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><path fill="currentColor" d="M213.66 165.66a8 8 0 0 1-11.32 0L128 91.31l-74.34 74.35a8 8 0 0 1-11.32-11.32l80-80a8 8 0 0 1 11.32 0l80 80a8 8 0 0 1 0 11.32"/></svg>');
 
             mask: var(--chevron-up) center center / 100% auto no-repeat;
@@ -226,6 +232,6 @@
 /* Keep the page from scrolling behind the opened menu. hidden on the root
    propagates to the viewport and stops all scrolling; clip would only clip
    the root box itself. */
-:root:has(.app-header [part="menu"] [popover]:popover-open) {
+:root:has(.app-header [part='menu'] [popover]:popover-open) {
   overflow: hidden;
 }

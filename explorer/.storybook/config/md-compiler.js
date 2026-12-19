@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const customBlock = require('markdown-it-custom-block');
 
 module.exports = {

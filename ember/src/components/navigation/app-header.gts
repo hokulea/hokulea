@@ -106,10 +106,14 @@ export class AppHeader extends Component<AppHeaderSignature> {
 
     // + padding
     headerWidth +=
+      // computed values can carry unit suffixes like "16px", which Number()
+      // cannot parse, so parseInt stays
+      // eslint-disable-next-line unicorn/prefer-number-coercion
       Number.parseInt(getComputedStyle(element).getPropertyValue('padding-inline'), 10) * 2;
 
     // + gap
     headerWidth +=
+      // eslint-disable-next-line unicorn/prefer-number-coercion
       Number.parseInt(getComputedStyle(element).getPropertyValue('gap'), 10) *
       (element.childElementCount - 1);
 
@@ -196,11 +200,10 @@ export class AppHeader extends Component<AppHeaderSignature> {
                   </div>
 
                   <div data-menu-content>
-                    {{! template-lint-disable no-duplicate-landmark-elements }}
+
                     <nav aria-labelledby={{brandId}}>
                       {{yield (hash Item=PopoverNavItem) to="nav"}}
                     </nav>
-                    {{! template-lint-enable no-duplicate-landmark-elements }}
 
                     {{#if (has-block "aux")}}
                       <span part="aux">

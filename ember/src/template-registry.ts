@@ -1,5 +1,5 @@
-import type { Button } from './components/actions/button.gts';
 import type { ButtonGroup } from './components/actions/button-group.gts';
+import type { Button } from './components/actions/button.gts';
 import type { IconButton } from './components/actions/icon-button.gts';
 import type { RadioButtonGroup } from './components/actions/radio-button-group.gts';
 import type Avatar from './components/avatar.gts';

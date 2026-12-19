@@ -1,6 +1,6 @@
+import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import { action } from '@ember/object';
 
 import { modifier } from 'ember-modifier';
 
@@ -19,7 +19,6 @@ export default class TokenComponent extends Component<TokenArgs> {
     return findDescription(this.args.name);
   }
 
-  // eslint-disable-next-line unicorn/consistent-function-scoping
   setup = modifier((_element, [update]: [() => void]) => {
     // listen for changes
     const media = globalThis.matchMedia('(prefers-color-scheme: dark)');

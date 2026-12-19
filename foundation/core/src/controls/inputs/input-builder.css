@@ -43,7 +43,7 @@
     background: unset;
 
     /* Reset this for safari */
-    @supports (-webkit-hyphens:none) {
+    @supports (-webkit-hyphens: none) {
       height: 1em;
     }
 
@@ -54,7 +54,9 @@
 
   & > .input-affix + .input,
   & > .input + .input-affix,
-  & > .input-affix:not(.input-suffix, .input-prefix) + .input-affix:not(.input-suffix, .input-prefix) {
+  &
+    > .input-affix:not(.input-suffix, .input-prefix)
+    + .input-affix:not(.input-suffix, .input-prefix) {
     padding-inline-start: 0;
   }
 

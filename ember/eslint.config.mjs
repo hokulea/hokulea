@@ -1,14 +1,22 @@
-import storybook from 'eslint-plugin-storybook';
-
 import ember from '@gossi/config-eslint/ember';
+import oxlintMigration from '@gossi/config-eslint/oxlint-migration';
+import { configs as storybook } from 'eslint-plugin-storybook';
+import { defineConfig } from 'eslint/config';
 
-export default [
+export default defineConfig([
   {
     ignores: ['lib/']
   },
-  ...ember(import.meta.dirname),
+  ...oxlintMigration,
   {
+    name: 'ember/gjs',
+    files: ['**/*.gjs'],
+    extends: [ember(import.meta.dirname)]
+  },
+  {
+    name: 'ember/gts',
     files: ['**/*.gts'],
+    extends: [ember(import.meta.dirname)],
     rules: {
       'unicorn/consistent-function-scoping': 'off',
       '@typescript-eslint/no-redundant-type-constituents': 'off',
@@ -22,6 +30,15 @@ export default [
       'unicorn/prefer-dom-node-dataset': 'off'
     }
   },
-  ...storybook.configs['flat/recommended'],
-  ...storybook.configs['flat/csf']
-];
+  {
+    // story templates receive `args` as their context,
+    // inline styles set story dimensions on purpose
+    files: ['src/**/*.stories.gts'],
+    rules: {
+      'ember/template-no-args-paths': 'off',
+      'ember/template-no-inline-styles': 'off'
+    }
+  },
+  ...storybook['flat/recommended'],
+  ...storybook['flat/csf']
+]);

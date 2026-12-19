@@ -24,11 +24,11 @@ type MenuGroupBlock<V> = {
   Radio: WithBoundArgs<typeof MenuItemRadio<V>, 'registerItem' | 'unregisterItem' | 'group'>;
 };
 
-export type MenuDefaultBlock<V> = {
+export type MenuDefaultBlock<V> = MenuGroupBlock<V> & {
   Item: WithBoundArgs<typeof MenuItem, 'registerItem' | 'unregisterItem'>;
   Checkbox: WithBoundArgs<typeof MenuItemCheckbox, 'registerItem' | 'unregisterItem'>;
   Group: WithBoundArgs<typeof MenuGroup<V>, 'registerItem' | 'unregisterItem'>;
-} & MenuGroupBlock<V>;
+};
 
 export interface MenuItemSignature {
   Element: MenuItemElement;
@@ -84,11 +84,9 @@ class MenuItem extends Component<MenuItemSignature> {
   constructor(owner: Owner, args: MenuItemSignature['Args']) {
     super(owner, args);
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-call
     args.registerItem(this);
 
     registerDestructor(this, () => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       args.unregisterItem(this);
     });
   }
@@ -213,15 +211,15 @@ class Group<V> {
 
   getUpdate: () => ((value: V | V[]) => void) | undefined;
 
+  isSelected = (value: V) => {
+    return this.selection.includes(value);
+  };
+
   constructor(callback: () => ((value: V | V[]) => void) | undefined, value?: V | V[]) {
     this.getUpdate = callback;
 
     this.selection = value === undefined ? [] : Array.isArray(value) ? [...value] : [value];
   }
-
-  isSelected = (value: V) => {
-    return this.selection.includes(value);
-  };
 
   select(value: V[]) {
     this.selection = value;
@@ -234,11 +232,11 @@ class Group<V> {
 
 export interface MenuGroupSignature<V> {
   Element: MenuItemElement;
-  Args: {
+  Args: RadioGroupArgs<V> & {
     disabled?: boolean;
     registerItem: (item: MenuItemChildren<V>) => void;
     unregisterItem: (item: MenuItemChildren<V>) => void;
-  } & RadioGroupArgs<V>;
+  };
   Blocks: {
     default: [MenuGroupBlock<V>];
   };
@@ -267,9 +265,9 @@ class MenuGroup<V> extends Component<MenuGroupSignature<V>> {
 
 export interface MenuSignature<V = unknown> {
   Element: HTMLDivElement;
-  Args: {
+  Args: RadioGroupArgs<V> & {
     disabled?: boolean;
-  } & RadioGroupArgs<V>;
+  };
   Blocks: {
     default: [MenuDefaultBlock<V>];
   };

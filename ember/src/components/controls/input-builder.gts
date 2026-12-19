@@ -39,10 +39,8 @@ export interface InputBuilderSignature {
 }
 
 export const InputBuilder: TOC<InputBuilderSignature> = <template>
-  {{! template-lint-disable no-unsupported-role-attributes }}
   <span
     class="input-builder"
-    aria-disabled={{if @disabled "true"}}
     data-spacing={{@spacing}}
     data-input-builder
     data-test-input-builder

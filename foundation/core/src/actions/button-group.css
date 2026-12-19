@@ -11,8 +11,8 @@
     position: relative;
     border-radius: 0;
 
-    &+&::before {
-      content: "";
+    & + &::before {
+      content: '';
 
       position: absolute;
       inset-block: calc(var(--shape-stroke-width) * 2 * -1);

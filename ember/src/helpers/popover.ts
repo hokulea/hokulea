@@ -1,7 +1,7 @@
-import { tracked } from '@glimmer/tracking';
-import { helper } from '@ember/component/helper';
 import { uniqueId } from '@ember/helper';
+import { tracked } from '@glimmer/tracking';
 
+import { helper } from '@ember/component/helper';
 import { modifier } from 'ember-modifier';
 
 import type { PositionArea } from './-position';

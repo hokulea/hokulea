@@ -9,6 +9,6 @@ export default {
 
 export const Showcase: StoryObj = {
   render: () => <template>
-    <Link @href="http://gos.si">gos.si</Link>
+    <Link @href="https://gos.si">gos.si</Link>
   </template>
 };

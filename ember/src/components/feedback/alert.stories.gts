@@ -44,6 +44,6 @@ export const Showcase: StoryObj<AlertArgs> = {
     title: 'Title',
     content: 'Your message'
   },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call
+
   decorators: [(story, { args }) => story({ args: parseArgs(args) })]
 };

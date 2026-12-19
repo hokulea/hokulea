@@ -4,7 +4,7 @@ Typescript configuration for your packagess
 
 ## Installation
 
-1) Add this config:
+1. Add this config:
 
 ```json
 {
@@ -14,7 +14,7 @@ Typescript configuration for your packagess
 }
 ```
 
-2) Use in your `tsconfig.json`:
+2. Use in your `tsconfig.json`:
 
 ```json
 {

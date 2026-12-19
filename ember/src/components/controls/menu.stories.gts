@@ -13,7 +13,7 @@ type Args = MenuSignature['Args'] & { disabled: boolean | string };
 function parseArgs(args: Args): Args {
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     disabled: parseOptionalBooleanArg(args.disabled)
   };
 }
@@ -223,7 +223,7 @@ export const Groups: StoryObj<GroupArgs> = {
 };
 
 type MixedKey = 'statusBar' | 'minimap';
-type MixedArgs = Args & { lang: string } & Record<MixedKey, boolean>;
+type MixedArgs = Args & Record<MixedKey, boolean> & { lang: string };
 
 export const Mixed: StoryObj<MixedArgs> = {
   name: 'Mixed menu',

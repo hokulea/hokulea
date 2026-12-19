@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const { precompile } = require('ember-source/dist/ember-template-compiler');
 
 module.exports = {

@@ -14,43 +14,43 @@
 
   background-color: var(--🔒-alert-background, transparent);
 
-  [part="icon"] {
+  [part='icon'] {
     translate: 0 calc(var(--ls1) * -1 / 10);
     font-size: var(--ls2);
   }
 
-  &:is(:has([part="actions"]), :has([part="title"])) [part="icon"] {
+  &:is(:has([part='actions']), :has([part='title'])) [part='icon'] {
     grid-row: 1 / span 2;
   }
 
-  &:has([part="actions"]):has([part="title"]) [part="icon"] {
+  &:has([part='actions']):has([part='title']) [part='icon'] {
     grid-row: 1 / span 3;
   }
 
-  [part="title"] {
+  [part='title'] {
     font-weight: bold;
   }
 
-  [part="actions"] {
+  [part='actions'] {
     display: flex;
     gap: var(--spacing-primitive-4);
   }
 
   /* --- */
 
-  &[data-indicator="neutral"]&[data-importance="supreme"] {
+  &[data-indicator='neutral']&[data-importance='supreme'] {
     --🔒-alert-background: var(--indicator-neutral-supreme-background);
     --🔒-alert-border: var(--indicator-neutral-supreme-border);
     --🔒-alert-text: var(--indicator-neutral-supreme-text);
   }
 
-  &[data-indicator="neutral"]&[data-importance="subtle"] {
+  &[data-indicator='neutral']&[data-importance='subtle'] {
     --🔒-alert-background: var(--indicator-neutral-subtle-background);
     --🔒-alert-border: var(--indicator-neutral-subtle-border);
     --🔒-alert-text: var(--indicator-neutral-subtle-text);
   }
 
-  &[data-indicator="neutral"]&[data-importance="plain"] {
+  &[data-indicator='neutral']&[data-importance='plain'] {
     --🔒-alert-background: var(--indicator-neutral-plain-background);
     --🔒-alert-border: var(--indicator-neutral-plain-border);
     --🔒-alert-text: var(--indicator-neutral-plain-text);
@@ -58,19 +58,19 @@
 
   /* --- */
 
-  &[data-indicator="info"]&[data-importance="supreme"] {
+  &[data-indicator='info']&[data-importance='supreme'] {
     --🔒-alert-background: var(--indicator-info-supreme-background);
     --🔒-alert-border: var(--indicator-info-supreme-border);
     --🔒-alert-text: var(--indicator-info-supreme-text);
   }
 
-  &[data-indicator="info"]&[data-importance="subtle"] {
+  &[data-indicator='info']&[data-importance='subtle'] {
     --🔒-alert-background: var(--indicator-info-subtle-background);
     --🔒-alert-border: var(--indicator-info-subtle-border);
     --🔒-alert-text: var(--indicator-info-subtle-text);
   }
 
-  &[data-indicator="info"]&[data-importance="plain"] {
+  &[data-indicator='info']&[data-importance='plain'] {
     --🔒-alert-background: var(--indicator-info-plain-background);
     --🔒-alert-border: var(--indicator-info-plain-border);
     --🔒-alert-text: var(--indicator-info-plain-text);
@@ -78,19 +78,19 @@
 
   /* --- */
 
-  &[data-indicator="success"]&[data-importance="supreme"] {
+  &[data-indicator='success']&[data-importance='supreme'] {
     --🔒-alert-background: var(--indicator-success-supreme-background);
     --🔒-alert-border: var(--indicator-success-supreme-border);
     --🔒-alert-text: var(--indicator-success-supreme-text);
   }
 
-  &[data-indicator="success"]&[data-importance="subtle"] {
+  &[data-indicator='success']&[data-importance='subtle'] {
     --🔒-alert-background: var(--indicator-success-subtle-background);
     --🔒-alert-border: var(--indicator-success-subtle-border);
     --🔒-alert-text: var(--indicator-success-subtle-text);
   }
 
-  &[data-indicator="success"]&[data-importance="plain"] {
+  &[data-indicator='success']&[data-importance='plain'] {
     --🔒-alert-background: var(--indicator-success-plain-background);
     --🔒-alert-border: var(--indicator-success-plain-border);
     --🔒-alert-text: var(--indicator-success-plain-text);
@@ -98,19 +98,19 @@
 
   /* --- */
 
-  &[data-indicator="warning"]&[data-importance="supreme"] {
+  &[data-indicator='warning']&[data-importance='supreme'] {
     --🔒-alert-background: var(--indicator-warning-supreme-background);
     --🔒-alert-border: var(--indicator-warning-supreme-border);
     --🔒-alert-text: var(--indicator-warning-supreme-text);
   }
 
-  &[data-indicator="warning"]&[data-importance="subtle"] {
+  &[data-indicator='warning']&[data-importance='subtle'] {
     --🔒-alert-background: var(--indicator-warning-subtle-background);
     --🔒-alert-border: var(--indicator-warning-subtle-border);
     --🔒-alert-text: var(--indicator-warning-subtle-text);
   }
 
-  &[data-indicator="warning"]&[data-importance="plain"] {
+  &[data-indicator='warning']&[data-importance='plain'] {
     --🔒-alert-background: var(--indicator-warning-plain-background);
     --🔒-alert-border: var(--indicator-warning-plain-border);
     --🔒-alert-text: var(--indicator-warning-plain-text);
@@ -118,19 +118,19 @@
 
   /* --- */
 
-  &[data-indicator="error"]&[data-importance="supreme"] {
+  &[data-indicator='error']&[data-importance='supreme'] {
     --🔒-alert-background: var(--indicator-error-supreme-background);
     --🔒-alert-border: var(--indicator-error-supreme-border);
     --🔒-alert-text: var(--indicator-error-supreme-text);
   }
 
-  &[data-indicator="error"]&[data-importance="subtle"] {
+  &[data-indicator='error']&[data-importance='subtle'] {
     --🔒-alert-background: var(--indicator-error-subtle-background);
     --🔒-alert-border: var(--indicator-error-subtle-border);
     --🔒-alert-text: var(--indicator-error-subtle-text);
   }
 
-  &[data-indicator="error"]&[data-importance="plain"] {
+  &[data-indicator='error']&[data-importance='plain'] {
     --🔒-alert-background: var(--indicator-error-plain-background);
     --🔒-alert-border: var(--indicator-error-plain-border);
     --🔒-alert-text: var(--indicator-error-plain-text);

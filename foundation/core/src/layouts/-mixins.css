@@ -3,8 +3,7 @@
   grid-template-columns:
     minmax(var(--spacing-container0), 1fr)
     minmax(200px, var(--🔒-max-content-width, 100%))
-    minmax(var(--spacing-container0), 1fr)
-  ;
+    minmax(var(--spacing-container0), 1fr);
 
   & > * {
     grid-column: 2 / 3;

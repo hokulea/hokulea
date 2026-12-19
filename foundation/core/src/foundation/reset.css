@@ -111,7 +111,7 @@ body {
 
 /* Remove built-in form typography styles */
 :where(input, button, textarea, select),
-:where(input[type="file"])::-webkit-file-upload-button {
+:where(input[type='file'])::-webkit-file-upload-button {
   font: inherit;
   font-size: inherit;
   color: inherit;
@@ -142,7 +142,7 @@ h1 {
 }
 
 /* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
-:where(ul, ol)[role="list"] {
+:where(ul, ol)[role='list'] {
   list-style: none;
 }
 
@@ -154,25 +154,35 @@ a:not([class]) {
 }
 
 /* Make it clear that interactive elements are interactive */
-:where(a[href], area, button, input, label[for], select, summary, textarea, [tabindex]:not([tabindex*="-"])) {
+:where(
+  a[href],
+  area,
+  button,
+  input,
+  label[for],
+  select,
+  summary,
+  textarea,
+  [tabindex]:not([tabindex*='-'])
+) {
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   touch-action: manipulation;
   cursor: pointer;
 }
 
-:where(input[type="file"]) {
+:where(input[type='file']) {
   cursor: auto;
 }
 
-:where(input[type="file"])::-webkit-file-upload-button,
-:where(input[type="file"])::file-selector-button {
+:where(input[type='file'])::-webkit-file-upload-button,
+:where(input[type='file'])::file-selector-button {
   cursor: pointer;
 }
 
 /* Make sure users can't select button text */
-:where(button, button[type], input[type="button"], input[type="submit"], input[type="reset"]),
-:where(input[type="file"])::-webkit-file-upload-button,
-:where(input[type="file"])::file-selector-button {
+:where(button, button[type], input[type='button'], input[type='submit'], input[type='reset']),
+:where(input[type='file'])::-webkit-file-upload-button,
+:where(input[type='file'])::file-selector-button {
   user-select: none;
   text-align: center;
 
@@ -181,7 +191,13 @@ a:not([class]) {
 }
 
 /* Disabled cursor for disabled buttons */
-:where(button, button[type], input[type="button"], input[type="submit"], input[type="reset"])[disabled] {
+:where(
+  button,
+  button[type],
+  input[type='button'],
+  input[type='submit'],
+  input[type='reset']
+)[disabled] {
   /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
   cursor: not-allowed;
 }

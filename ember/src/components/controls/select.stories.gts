@@ -25,7 +25,7 @@ type Args = SelectSignature['Args'] & { disabled: boolean | string };
 function parseArgs(args: Args): Args {
   return {
     ...args,
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+
     disabled: parseOptionalBooleanArg(args.disabled)
   };
 }
@@ -47,7 +47,7 @@ export const Showcase: StoryObj<Args> = {
   args: {
     update: action('update')
   },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call
+
   decorators: [(story, { args }) => story({ args: parseArgs(args) })]
 };
 
@@ -69,6 +69,6 @@ export const Multiple: StoryObj<Args> = {
     value: ['Apple', 'Kiwi'],
     update: action('update')
   },
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call
+
   decorators: [(story, { args }) => story({ args: parseArgs(args) })]
 };

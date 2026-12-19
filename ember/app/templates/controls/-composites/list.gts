@@ -50,11 +50,10 @@ export default class ListComposite extends Component {
           <Button @push={{this.switchToPokemon}} @spacing="-1">Pokemon</Button>
         </div>
 
-        {{! template-lint-disable no-unnecessary-curly-parens }}
         <Form
           @data={{hash item=""}}
           {{! @glint-ignore }}
-          @submit={{(fn appendItem this.listItems)}}
+          @submit={{fn appendItem this.listItems}}
           class="inline-form"
           as |f|
         >
@@ -65,7 +64,7 @@ export default class ListComposite extends Component {
         <Form
           @data={{hash position=0}}
           {{! @glint-ignore }}
-          @submit={{(fn removeItem this.listItems)}}
+          @submit={{fn removeItem this.listItems}}
           class="inline-form"
           as |f|
         >

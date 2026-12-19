@@ -3,7 +3,7 @@
   border-radius: var(--shape-radius-container);
   background-color: var(--surface-container);
 
-  [part="header"] {
+  [part='header'] {
     @apply --spacing-container;
 
     border: var(--shape-stroke);
@@ -15,11 +15,11 @@
     background-color: var(--surface-container1);
   }
 
-  [part="body"] {
+  [part='body'] {
     @apply --spacing-container;
   }
 
-  [part="footer"] {
+  [part='footer'] {
     @apply --spacing-container;
 
     border: var(--shape-stroke);

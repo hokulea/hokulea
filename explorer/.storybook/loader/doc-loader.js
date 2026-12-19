@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const { getOptions } = require('loader-utils');
 
 const { compileMarkdown } = require('./md-compiler');

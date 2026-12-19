@@ -56,7 +56,8 @@ h4 {
 
 /* Prose */
 
-em, i {
+em,
+i {
   color: var(--typography-emphasize);
 }
 

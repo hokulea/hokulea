@@ -1,8 +1,8 @@
 import { click, select, settled, triggerKeyEvent } from '@ember/test-helpers';
+import type { Target } from '@ember/test-helpers';
 
 import { PageObject, selector as sel } from 'fractal-page-object';
 
-import type { Target } from '@ember/test-helpers';
 import type { ElementLike } from 'fractal-page-object';
 
 const OPTION_SELECTOR = [

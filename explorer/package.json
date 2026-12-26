@@ -40,7 +40,7 @@
     "@embroider/broccoli-side-watch": "1.1.0",
     "@glimmer/component": "2.0.0",
     "@glimmer/tracking": "1.1.2",
-    "@glint/template": "^1.7.3",
+    "@glint/template": "^1.11.2",
     "@gossi/config-eslint": "^1.5.0",
     "@gossi/config-oxfmt": "^0.0.1",
     "@gossi/config-oxlint": "^0.1.0",
